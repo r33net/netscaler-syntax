@@ -8,8 +8,6 @@ Syntax highlighting and language support for NetScaler / Citrix ADC configuratio
 
 ## Features
 
-![Syntax highlighting with the Dark+ theme](docs/highlighting.png)
-
 - **Syntax highlighting** for commands, groups and objects (complete list from the official NITRO SDK), parameters, constants, IPv4/IPv6 – and **policy expressions inside strings** (`HTTP.REQ.HEADER(\"Host\").CONTAINS(…)`, `&&`, `||`, `ALT`)
 - **Outline** of all vservers, service groups, servers, monitors, policies, actions, certificates … grouped by type
 - **Go to definition**, **find all references** and **rename** for every object name – also from inside expressions (patsets, callouts …)
