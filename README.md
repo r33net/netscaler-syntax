@@ -2,7 +2,7 @@
 
 Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) – for **VS Code** (and VSCodium, Cursor, Windsurf …) and **Notepad++**.
 
-**English** · [Deutsch ↓](#deutsch) · Blog post: [English](https://www.r33net.de/en/netscaler-syntax-hervorheben-im-notepad/) / [Deutsch](https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/)
+**English** · [Deutsch ↓](#deutsch) · Blog post: [English](https://www.r33net.de/en/netscaler-vs-code-syntax-highlighting/) / [Deutsch](https://www.r33net.de/netscaler-vs-code-syntax-highlighting/)
 
 ![VS Code with a NetScaler configuration: references, outline, go to definition and diagnostics](docs/demo.gif)
 
@@ -86,7 +86,7 @@ A command is missing, something is highlighted wrongly or there is a false posit
 
 # Deutsch
 
-Syntax-Highlighting und Sprachunterstützung für NetScaler-/Citrix-ADC-Konfigurationen (`ns.conf`, CLI-Batchdateien) – für **VS Code** (und VSCodium, Cursor, Windsurf …) sowie **Notepad++**. Ausführliche Beschreibung mit Beispielen im Blog: [r33net.de – NetScaler-Syntax hervorheben in Notepad++ und VS Code](https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/)
+Syntax-Highlighting und Sprachunterstützung für NetScaler-/Citrix-ADC-Konfigurationen (`ns.conf`, CLI-Batchdateien) – für **VS Code** (und VSCodium, Cursor, Windsurf …) sowie **Notepad++**. Ausführliche Beschreibung mit Beispielen im Blog: [r33net.de – NetScaler in VS Code: Syntax-Highlighting, Gliederung und Fehlerprüfung](https://www.r33net.de/netscaler-vs-code-syntax-highlighting/)
 
 ## Funktionen
 

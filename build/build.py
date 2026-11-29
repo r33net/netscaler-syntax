@@ -96,7 +96,7 @@ def udl(theme_name):
     lines = []
     a = lines.append
     a('<?xml version="1.0" encoding="UTF-8" ?>')
-    a(f'<!-- NetScaler / Citrix ADC Syntax for Notepad++ - Version {VERSION} - https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/ -->')
+    a(f'<!-- NetScaler / Citrix ADC Syntax for Notepad++ - Version {VERSION} - https://www.r33net.de/netscaler-vs-code-syntax-highlighting/ -->')
     a('<NotepadPlus>')
     a(f'    <UserLang name="{name}" ext="nsconf" udlVersion="2.1"{dark}>')
     a('        <Settings>')
