@@ -200,10 +200,11 @@ grammar = {
         },
         "parameter": {
             "match": W + r"(-)[A-Za-z][A-Za-z0-9_]*",
-            "name": "variable.parameter.netscaler",
+            # zweiter Scope als Rückfall für Farbschemata ohne variable.parameter (z. B. "Dark (Visual Studio)")
+            "name": "entity.other.attribute-name.netscaler variable.parameter.netscaler",
         },
         "constant": {
-            "match": W + "(?:" + alt(constants) + ")" + E,
+            "match": W + "(?:" + alt(constants) + r")(?![\w.-])",   # nicht in TLS1.2-… o. ä.
             "name": "constant.language.netscaler",
         },
         "ipv4": {

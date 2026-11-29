@@ -2,6 +2,8 @@
 
 ## 2.0.2 – 2026-11-29
 - Dateierkennung: alle Dateien, deren Name auf `ns.conf` endet (z. B. `sample-ns.conf`, `kunde_ns.conf`), auch `ns.conf.*`-Backups – vorher griff bei solchen Namen die eingebaute Sprache „Properties“
+- Konstanten wie `TLS1` werden nicht mehr mitten in Cipher-Namen (`TLS1.2-ECDHE-…`) eingefärbt
+- Parameter (`-persistenceType` …) auch in Farbschemata eingefärbt, die `variable.parameter` nicht kennen
 - README: Hinweis zu anderen NetScaler-Erweiterungen und zur manuellen Sprachwahl
 
 ## 2.0.1 – 2026-11-29
