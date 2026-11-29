@@ -15,6 +15,7 @@ function config() {
     undefinedObjects: c.get('diagnostics.undefinedObjects', 'auto'),
     unusedObjects: c.get('diagnostics.unusedObjects', 'auto'),
     weakCrypto: c.get('diagnostics.weakCrypto', true),
+    t: vscode.l10n.t,
   };
 }
 
@@ -31,7 +32,7 @@ function get(doc) {
 
 const range = (r) => new vscode.Range(r.line, r.start, r.line, r.end);
 
-// ---------------------------------------------------------------- Gliederung
+// ---------------------------------------------------------------- Outline
 const KIND = (key) => {
   const K = vscode.SymbolKind;
   if (/vserver$/.test(key)) return K.Class;
@@ -80,10 +81,10 @@ function hover(doc, pos) {
     const defs = res.defs.get(name) || [];
     const refs = (res.refs.get(name) || []).filter((r) => !r.def);
     for (const d of defs) {
-      md.appendMarkdown(`**${d.key}** \`${name}\` · Zeile ${d.line + 1}\n\n`);
+      md.appendMarkdown(`**${d.key}** \`${name}\` · ${vscode.l10n.t('line {0}', d.line + 1)}\n\n`);
       md.appendCodeblock(doc.lineAt(d.line).text.trim(), LANG);
     }
-    md.appendMarkdown(`${refs.length} Verwendung${refs.length === 1 ? '' : 'en'} – \`Shift+F12\` zeigt alle`);
+    md.appendMarkdown(refs.length === 1 ? vscode.l10n.t('1 reference – `Shift+F12` shows all') : vscode.l10n.t('{0} references – `Shift+F12` shows all', refs.length));
     return new vscode.Hover(md);
   }
   const at = tokenAt(res, pos.line, pos.character);
@@ -92,7 +93,7 @@ function hover(doc, pos) {
   if (!info) return null;
   const idx = at.cmd.head.indexOf(at.tok);
   if (idx > 0) {
-    md.appendMarkdown(`**${at.cmd.verb} ${at.cmd.key}**\n\n${info.d}\n\n[CLI-Referenz](${CLI_REF})`);
+    md.appendMarkdown(`**${at.cmd.verb} ${at.cmd.key}**\n\n${info.d}\n\n[${vscode.l10n.t('CLI reference')}](${CLI_REF})`);
     return new vscode.Hover(md);
   }
   const p = at.cmd.params.find((x) => x.nameTok === at.tok);
@@ -105,7 +106,7 @@ function hover(doc, pos) {
   return null;
 }
 
-// ---------------------------------------------------------------- Aktivierung
+// ---------------------------------------------------------------- Activation
 function activate(context) {
   const sel = { language: LANG };
   const diagnostics = vscode.languages.createDiagnosticCollection(LANG);
@@ -175,13 +176,13 @@ function activate(context) {
       prepareRename(doc, pos) {
         const res = get(doc);
         const name = nameAt(res, pos.line, pos.character);
-        if (!name) throw new Error('Hier steht kein Objektname, der in dieser Datei angelegt wird.');
+        if (!name) throw new Error(vscode.l10n.t('This is not the name of an object defined in this file.'));
         const r = res.refs.get(name).find((x) => x.line === pos.line && pos.character >= x.start && pos.character <= x.end);
         return { range: range(r), placeholder: name };
       },
       provideRenameEdits(doc, pos, newName) {
         if (!/^[A-Za-z0-9_][A-Za-z0-9_#.:@=-]*$/.test(newName)) {
-          throw new Error('Erlaubt: Buchstaben, Ziffern und _ # . : @ = - (keine Leerzeichen), Anfang mit Buchstabe, Ziffer oder _.');
+          throw new Error(vscode.l10n.t('Allowed: letters, digits and _ # . : @ = - (no spaces), starting with a letter, digit or _.'));
         }
         const res = get(doc);
         const name = nameAt(res, pos.line, pos.character);

@@ -1,0 +1,11 @@
+{
+  "description": "Syntax highlighting, outline, go to definition, find references, rename, hover help for commands and parameters, and warnings about errors and leftovers in NetScaler / Citrix ADC configurations (ns.conf).",
+  "config.title": "NetScaler",
+  "config.undefinedObjects": "Warn when binding to an object that is not defined in the file (e.g. a typo in the name).",
+  "config.unusedObjects": "Show objects that are defined but never used (servers, service groups, monitors, policies, actions, certificates …) as faded.",
+  "config.weakCrypto": "Warn about weak ciphers (RC4, DES/3DES, MD5, EXPORT, NULL) and enabled SSLv3/TLS 1.0/TLS 1.1.",
+  "config.auto.full": "Only in complete configurations (first line starts with #NS…)",
+  "config.always.batch": "Always, also in batch files",
+  "config.always": "Always",
+  "config.never": "Never"
+}

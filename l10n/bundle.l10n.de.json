@@ -1,0 +1,13 @@
+{
+  "{0} \"{1}\" is defined more than once (first in line {2}).": "{0} „{1}“ wird mehrfach angelegt (zuerst in Zeile {2}).",
+  "{0} \"{1}\" is not defined in this configuration.": "{0} „{1}“ ist in dieser Konfiguration nicht angelegt.",
+  "{0} \"{1}\" is not used anywhere.": "{0} „{1}“ wird nirgends verwendet.",
+  "Weak cipher \"{0}\" (RC4, DES/3DES, MD5, EXPORT, NULL or SSLv2/v3).": "Schwacher Cipher „{0}“ (RC4, DES/3DES, MD5, EXPORT, NULL oder SSLv2/v3).",
+  "{0} is enabled – outdated and insecure.": "{0} ist aktiviert – veraltet und unsicher.",
+  "line {0}": "Zeile {0}",
+  "1 reference – `Shift+F12` shows all": "1 Verwendung – `Shift+F12` zeigt alle",
+  "{0} references – `Shift+F12` shows all": "{0} Verwendungen – `Shift+F12` zeigt alle",
+  "CLI reference": "CLI-Referenz",
+  "This is not the name of an object defined in this file.": "Hier steht kein Objektname, der in dieser Datei angelegt wird.",
+  "Allowed: letters, digits and _ # . : @ = - (no spaces), starting with a letter, digit or _.": "Erlaubt: Buchstaben, Ziffern und _ # . : @ = - (keine Leerzeichen), Anfang mit Buchstabe, Ziffer oder _."
+}

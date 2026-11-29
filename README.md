@@ -1,66 +1,60 @@
 # NetScaler Syntax (ns.conf)
 
-Syntax-Highlighting und Sprachunterstützung für NetScaler-/Citrix-ADC-Konfigurationen (`ns.conf`, CLI-Batchdateien) – für **VS Code** (und VSCodium, Cursor, Windsurf …) sowie **Notepad++**.
+Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) – for **VS Code** (and VSCodium, Cursor, Windsurf …) and **Notepad++**.
 
-Ausführliche Beschreibung mit Beispielen: [r33net.de – NetScaler-Syntax hervorheben in Notepad++ und VS Code](https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/)
+**[Deutsche Version](README.de.md)** · Blog post with examples (German): [r33net.de – NetScaler-Syntax hervorheben in Notepad++ und VS Code](https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/)
 
-*English summary below.*
+![VS Code with a NetScaler configuration: references, outline, go to definition and diagnostics](docs/demo.gif)
 
-![VS Code mit NetScaler-Konfiguration: Verwendungen, Gliederung, Gehe zu Definition und Hinweise](docs/demo.gif)
+## VS Code features
 
-## VS Code: Funktionen
+![Syntax highlighting with the Dark+ theme](docs/highlighting.png)
 
-![Syntax-Highlighting im Theme Dark+](docs/highlighting.png)
-
-
-- **Syntax-Highlighting** für Befehle, Bereiche und Objekte (vollständige Liste aus dem offiziellen NITRO SDK), Parameter, Konstanten, IPv4/IPv6 – und **Expressions in Strings** (`HTTP.REQ.HEADER(\"Host\").CONTAINS(…)`, `&&`, `||`, `ALT`)
-- **Gliederung** (`Strg+Shift+O`): alle VServer, Service Groups, Server, Monitore, Policies, Actions, Zertifikate … nach Typ gruppiert
-- **Gehe zu Definition** (`F12` / `Strg+Klick`): vom Namen in einer `bind`-Zeile zur `add`-Zeile – auch aus Expressions heraus (Patsets, Callouts …)
-- **Alle Verwendungen** (`Shift+F12`) und Markieren aller Vorkommen
-- **Umbenennen** (`F2`): einen Namen überall in der Datei ändern
-- **Hilfe beim Überfahren**: Beschreibung zu Befehl und Parameter (aus dem NITRO SDK, englisch), bei Objektnamen die `add`-Zeile und die Zahl der Verwendungen
-- **Hinweise** (Ansicht „Probleme“):
-  - Bindung an ein Objekt, das nicht angelegt ist (Tippfehler im Namen)
-  - Objekte, die nirgends verwendet werden (ausgegraut): Server, Service Groups, Monitore, Policies, Actions, Zertifikate, Profile, LB-VServer ohne IP …
-  - doppelt angelegte Objekte
-  - schwache Cipher (RC4, DES/3DES, MD5, EXPORT, NULL) und aktiviertes SSLv3/TLS 1.0/TLS 1.1
+- **Syntax highlighting** for commands, groups and objects (complete list from the official NITRO SDK), parameters, constants, IPv4/IPv6 – and **policy expressions inside strings** (`HTTP.REQ.HEADER(\"Host\").CONTAINS(…)`, `&&`, `||`, `ALT`)
+- **Outline** (`Ctrl+Shift+O`): all vservers, service groups, servers, monitors, policies, actions, certificates … grouped by type
+- **Go to definition** (`F12` / `Ctrl+Click`): from a name in a `bind` line to its `add` line – also from inside expressions (patsets, callouts …)
+- **Find all references** (`Shift+F12`) and highlighting of all occurrences
+- **Rename** (`F2`): change a name everywhere in the file
+- **Hover help**: description of every command and parameter (from the NITRO SDK); on object names the `add` line and the number of references
+- **Diagnostics** (Problems view):
+  - binding to an object that is not defined (typo in the name)
+  - objects that are never used (shown faded): servers, service groups, monitors, policies, actions, certificates, profiles, LB vservers without IP …
+  - objects defined more than once
+  - weak ciphers (RC4, DES/3DES, MD5, EXPORT, NULL) and enabled SSLv3/TLS 1.0/TLS 1.1
 - **Snippets**: `ns-lb`, `ns-ssl`, `ns-redirect`, `ns-rewrite`, `ns-cs`
+- **Language**: messages, hover texts and settings follow the VS Code display language (English, German)
 
-Automatisch erkannt werden alle Dateien, deren Name auf `ns.conf` endet (`ns.conf`, `sample-ns.conf` …), Backups wie `ns.conf.0` sowie `*.nsconf`. Für andere Dateien unten rechts in der Statusleiste auf die Sprache klicken und **NetScaler** wählen – oder dauerhaft für einen Ordner, in dem nur NetScaler-Konfigurationen liegen (Arbeitsbereich-Einstellungen, `.vscode/settings.json`):
+Detected automatically: all files whose name ends with `ns.conf` (`ns.conf`, `sample-ns.conf` …), backups such as `ns.conf.0`, and `*.nsconf`. For other files click the language in the status bar and choose **NetScaler** – or set it for a folder that contains only NetScaler configurations (workspace settings, `.vscode/settings.json`):
 
 ```json
 "files.associations": { "*.conf": "netscaler", "*.txt": "netscaler" }
 ```
 
-> **Hinweis:** Bitte nicht gleichzeitig mit einer anderen NetScaler-Erweiterung nutzen, die ebenfalls die Sprache `netscaler` anmeldet (z. B. „ns.conf“). VS Code nimmt dann die Farbregeln einer der beiden Erweiterungen – Gliederung, Hinweise usw. funktionieren zwar, die Farben stammen aber womöglich nicht von dieser Erweiterung.
+> **Note:** Do not use this extension together with another NetScaler extension that registers the language `netscaler` as well (e.g. "ns.conf"). VS Code then uses the grammar of one of them – outline, diagnostics etc. still work, but the colors may not come from this extension.
 
-### Einstellungen
+### Settings
 
-| Einstellung | Standard | |
+| Setting | Default | |
 |---|---|---|
-| `netscaler.diagnostics.undefinedObjects` | `auto` | Warnung bei Bindung an nicht angelegte Objekte. `auto` = nur in vollständigen Konfigurationen (erste Zeile `#NS…`), damit Batchdateien nicht voller Fehlalarme sind |
-| `netscaler.diagnostics.unusedObjects` | `auto` | Ungenutzte Objekte ausgrauen (`auto` wie oben) |
-| `netscaler.diagnostics.weakCrypto` | `true` | Schwache Cipher und Protokolle melden |
+| `netscaler.diagnostics.undefinedObjects` | `auto` | Warn when binding to undefined objects. `auto` = only in complete configurations (first line `#NS…`), so batch files for an existing configuration are not full of false positives |
+| `netscaler.diagnostics.unusedObjects` | `auto` | Show unused objects as faded (`auto` as above) |
+| `netscaler.diagnostics.weakCrypto` | `true` | Report weak ciphers and protocols |
 
 ## Installation
 
-- **VS Code:** in den Erweiterungen nach „NetScaler Syntax“ suchen oder [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=r33net.netscaler-syntax) · `code --install-extension r33net.netscaler-syntax`
-- **VSCodium, Cursor, Windsurf:** in den Erweiterungen suchen oder [Open VSX](https://open-vsx.org/extension/r33net/netscaler-syntax)
-- **Manuell:** `.vsix` aus den [Releases](https://github.com/r33net/netscaler-syntax/releases) laden → Erweiterungen → `…` → *Install from VSIX…*
-- **Notepad++:** `NetScaler.xml` (helles Theme) oder `NetScaler-dunkel.xml` (dunkles Theme) aus [`notepad++/`](notepad++/) bzw. den Releases laden → *Sprachen → Benutzerdefinierte Sprache → Eigene Sprache definieren … → Importieren …* → Notepad++ neu starten
+- **VS Code:** search for "NetScaler Syntax" in the Extensions view or use the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=r33net.netscaler-syntax) · `code --install-extension r33net.netscaler-syntax`
+- **VSCodium, Cursor, Windsurf:** search in the Extensions view or use [Open VSX](https://open-vsx.org/extension/r33net/netscaler-syntax)
+- **Offline:** download the `.vsix` from [Releases](https://github.com/r33net/netscaler-syntax/releases) → Extensions → `…` → *Install from VSIX…*
+- **Notepad++:** download `NetScaler.xml` (light theme) or `NetScaler-dark.xml` (dark theme) from [`notepad++/`](notepad++/) or the Releases → *Language → User Defined Language → Define your language… → Import…* → restart Notepad++
 
-## Fehler und Wünsche
+## Bugs and ideas
 
-Fehlt ein Befehl, wird etwas falsch eingefärbt oder gibt es einen Fehlalarm? Bitte ein [Issue](https://github.com/r33net/netscaler-syntax/issues) anlegen – am besten mit der betroffenen Konfigurationszeile (ohne interne Namen/IPs).
+A command is missing, something is highlighted wrongly or there is a false positive? Please open an [issue](https://github.com/r33net/netscaler-syntax/issues) – ideally with the affected configuration line (without internal names or IP addresses).
 
-## English
+## Contributing
 
-Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) in VS Code and Notepad++: highlighting incl. policy expressions inside strings, document outline, go to definition, find references, rename, hover help for every command and parameter (from the official NITRO SDK), and diagnostics for undefined/unused/duplicate objects and weak ciphers/protocols. Install from the Visual Studio Marketplace, Open VSX or the Releases page. Issues welcome.
+How the extension is structured, built, tested and released: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Mitarbeit
+## License
 
-Wie die Erweiterung aufgebaut ist, gebaut, getestet und veröffentlicht wird: siehe [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Lizenz
-
-MIT © 2015–2026 Rene, [r33net.de](https://www.r33net.de). Die Befehls- und Parameterbeschreibungen in `data/commands.json` stammen aus dem [NetScaler NITRO Go SDK](https://github.com/netscaler/adc-nitro-go) (Apache 2.0, © Citrix Systems) – siehe `NOTICE`.
+MIT © 2015–2026 Rene, [r33net.de](https://www.r33net.de). The command and parameter descriptions in `data/commands.json` are taken from the [NetScaler NITRO Go SDK](https://github.com/netscaler/adc-nitro-go) (Apache 2.0, © Citrix Systems) – see `NOTICE`.

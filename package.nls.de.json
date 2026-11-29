@@ -1,0 +1,11 @@
+{
+  "description": "Syntax-Highlighting, Gliederung, Gehe zu Definition, Verwendungen, Umbenennen, Hilfe zu Befehlen und Parametern sowie Hinweise auf Fehler und Altlasten in NetScaler-/Citrix-ADC-Konfigurationen (ns.conf).",
+  "config.title": "NetScaler",
+  "config.undefinedObjects": "Warnen, wenn an ein Objekt gebunden wird, das in der Datei nicht angelegt ist (z. B. Tippfehler im Namen).",
+  "config.unusedObjects": "Angelegte, aber nirgends verwendete Objekte (Server, Service Groups, Monitore, Policies, Actions, Zertifikate …) ausgegraut anzeigen.",
+  "config.weakCrypto": "Vor schwachen Ciphern (RC4, DES/3DES, MD5, EXPORT, NULL) und aktiviertem SSLv3/TLS 1.0/TLS 1.1 warnen.",
+  "config.auto.full": "Nur bei vollständigen Konfigurationen (erste Zeile beginnt mit #NS…)",
+  "config.always.batch": "Immer, auch in Batchdateien",
+  "config.always": "Immer",
+  "config.never": "Nie"
+}

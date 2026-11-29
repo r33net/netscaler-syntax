@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Liest das offizielle NetScaler NITRO Go SDK (github.com/netscaler/adc-nitro-go,
-Apache 2.0, (c) Citrix Systems) und erzeugt daraus die Befehls- und Parameterliste.
+"""Reads the official NetScaler NITRO Go SDK (github.com/netscaler/adc-nitro-go,
+Apache 2.0, (c) Citrix Systems) and builds the command and parameter list from it.
 
-Aufruf: python3 build/nitro_extract.py /pfad/zu/adc-nitro-go
-Ergebnis: nitro.json (Bereiche, Objekte, Beschreibungen je Befehl und Parameter)
+Usage:  python3 build/nitro_extract.py /path/to/adc-nitro-go
+Output: build/nitro.json (groups, objects, descriptions per command and parameter)
 """
 import json, re, sys
 from pathlib import Path
 
 src = Path(sys.argv[1]) / "resource" / "config"
-NOPREFIX = {"basic", "network", "utility"}   # Befehle ohne Bereich: add server, add vlan …
+NOPREFIX = {"basic", "network", "utility"}   # commands without group: add server, add vlan …
 
 def clean(txt):
     lines = [l.strip().lstrip("*").strip() for l in txt.splitlines()]
@@ -50,5 +50,5 @@ out = Path(__file__).resolve().parent / "nitro.json"
 out.write_text(json.dumps(cmds, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
 groups = sorted({v["group"] for v in cmds.values() if v["group"]})
 objs = sorted({v["object"] for v in cmds.values() if v["object"]})
-print(f"{len(cmds)} Befehle, {len(groups)} Bereiche, {len(objs)} Objekte, "
+print(f"{len(cmds)} commands, {len(groups)} groups, {len(objs)} objects, "
       f"{sum(len(v['params']) for v in cmds.values())} Parameter, {out.stat().st_size//1024} KB")

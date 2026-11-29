@@ -1,7 +1,7 @@
 {
-  "LB-VServer mit ServiceGroup": {
+  "LB vserver with service group": {
     "prefix": "ns-lb",
-    "description": "Server, ServiceGroup, Monitor-Bindung und LB-VServer",
+    "description": "Server, service group with monitor binding and LB vserver",
     "body": [
       "add server ${1:srv_web01} ${2:10.0.0.11}",
       "add serviceGroup ${3:sg_web_http} ${4|HTTP,SSL,TCP,SSL_BRIDGE|}",
@@ -12,9 +12,9 @@
       "$0"
     ]
   },
-  "SSL-Offload LB-VServer": {
+  "SSL offload LB vserver": {
     "prefix": "ns-ssl",
-    "description": "Zertifikat, SSL-VServer mit Profil und Zertifikatsbindung",
+    "description": "Certificate, SSL vserver with SSL profile and certificate binding",
     "body": [
       "add ssl certKey ${1:ck_www_example_de} -cert ${2:www.example.de.pem} -key ${3:www.example.de.key}",
       "add lb vserver ${4:vs_www_ssl} SSL ${5:192.0.2.10} 443 -persistenceType NONE -lbMethod LEASTCONNECTION",
@@ -24,9 +24,9 @@
       "$0"
     ]
   },
-  "HTTP→HTTPS-Redirect (Responder)": {
+  "HTTP→HTTPS redirect (responder)": {
     "prefix": "ns-redirect",
-    "description": "Responder-Action/Policy für die Weiterleitung auf HTTPS, gebunden an einen HTTP-VServer",
+    "description": "Responder action/policy redirecting to HTTPS, bound to an HTTP vserver",
     "body": [
       "add responder action ${1:act_redirect_https} redirect \"\\\"https://\\\" + HTTP.REQ.HOSTNAME.HTTP_URL_SAFE + HTTP.REQ.URL.PATH_AND_QUERY.HTTP_URL_SAFE\" -responseStatusCode 301",
       "add responder policy ${2:pol_redirect_https} true ${1}",
@@ -35,9 +35,9 @@
       "$0"
     ]
   },
-  "Rewrite: Header einfügen": {
+  "Rewrite: insert header": {
     "prefix": "ns-rewrite",
-    "description": "Rewrite-Action/Policy, die einen HTTP-Header in die Antwort einfügt",
+    "description": "Rewrite action/policy inserting an HTTP header into the response",
     "body": [
       "add rewrite action ${1:act_hsts} insert_http_header ${2:Strict-Transport-Security} \"\\\"${3:max-age=31536000}\\\"\"",
       "add rewrite policy ${4:pol_hsts} \"!HTTP.RES.HEADER(\\\"${2}\\\").EXISTS\" ${1}",
@@ -45,9 +45,9 @@
       "$0"
     ]
   },
-  "Content Switching": {
+  "Content switching": {
     "prefix": "ns-cs",
-    "description": "CS-VServer mit Action/Policy, die nach Hostname auf einen LB-VServer schaltet",
+    "description": "CS vserver with action/policy switching to an LB vserver by host name",
     "body": [
       "add cs vserver ${1:cs_www_ssl} SSL ${2:192.0.2.20} 443",
       "add cs action ${3:csa_app} -targetLBVserver ${4:vs_app_ssl}",

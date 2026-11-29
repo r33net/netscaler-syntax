@@ -1,5 +1,5 @@
 {
-  "_info": "Gemeinsame Wortlisten für Notepad++ (UDL) und VS Code (TextMate). Generiert wird mit build.py.",
+  "_info": "Shared word lists for Notepad++ (UDL) and VS Code (TextMate). Generate with build/build.py.",
   "verbs": [
     "add", "set", "unset", "bind", "unbind", "rm", "enable", "disable", "show", "stat",
     "link", "unlink", "rename", "save", "clear", "reset", "sync", "apply", "force",

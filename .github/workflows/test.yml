@@ -1,4 +1,4 @@
-# Bei jedem Push: Test und Prüfung, ob die generierten Dateien zum Stand von build/ passen
+# On every push: run tests and check that generated files match build/
 name: Test
 
 on:
@@ -20,11 +20,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.x'
-      - name: Analyse testen
+      - name: Test analysis
         run: node test/analyze.test.js
-      - name: Generierte Dateien aktuell?
+      - name: Generated files up to date?
         run: |
           python3 build/build.py
-          git diff --exit-code -- syntaxes data notepad++ || { echo "Bitte python3 build/build.py ausführen und committen"; exit 1; }
-      - name: Paket baut
+          git diff --exit-code -- syntaxes data notepad++ || { echo "Run python3 build/build.py and commit the result"; exit 1; }
+      - name: Package builds
         run: npx --yes @vscode/vsce package -o test.vsix

@@ -1,27 +1,33 @@
 # Changelog
 
+## 2.1.0 – 2026-11-29
+- English and German: diagnostics, hover texts, settings and description follow the VS Code display language
+- README in English (German version: `README.de.md`), CONTRIBUTING and code comments in English
+- Snippet names and descriptions in English
+- Notepad++: dark theme file renamed to `NetScaler-dark.xml` (language "NetScaler (dark)")
+
 ## 2.0.2 – 2026-11-29
-- Dateierkennung: alle Dateien, deren Name auf `ns.conf` endet (z. B. `sample-ns.conf`, `kunde_ns.conf`), auch `ns.conf.*`-Backups – vorher griff bei solchen Namen die eingebaute Sprache „Properties“
-- Konstanten wie `TLS1` werden nicht mehr mitten in Cipher-Namen (`TLS1.2-ECDHE-…`) eingefärbt
-- Parameter (`-persistenceType` …) auch in Farbschemata eingefärbt, die `variable.parameter` nicht kennen
-- README: Hinweis zu anderen NetScaler-Erweiterungen und zur manuellen Sprachwahl
+- File detection: every file whose name ends with `ns.conf` (e.g. `sample-ns.conf`, `customer_ns.conf`), plus `ns.conf.*` backups – before, the built-in "Properties" language was used for such names
+- Constants such as `TLS1` are no longer highlighted inside cipher names (`TLS1.2-ECDHE-…`)
+- Parameters (`-persistenceType` …) are also highlighted in themes that do not style `variable.parameter`
+- README: note on other NetScaler extensions and on choosing the language manually
 
 ## 2.0.1 – 2026-11-29
-- Eigenes Repository: https://github.com/r33net/netscaler-syntax (Fehler und Wünsche bitte als Issue)
-- Veröffentlichung auf Open VSX automatisch per GitHub Action
+- Own repository: https://github.com/r33net/netscaler-syntax (please report bugs and ideas as issues)
+- Automatic publishing via GitHub Action
 
 ## 2.0.0 – 2026-11-29
-- Neu: Gliederung, Gehe zu Definition, alle Verwendungen, Markieren, Umbenennen (F2)
-- Neu: Hilfe beim Überfahren für Befehle, Parameter und Objektnamen
-- Neu: Hinweise auf nicht angelegte, ungenutzte und doppelte Objekte sowie schwache Cipher/Protokolle (abschaltbar)
-- Befehle und Objekte jetzt vollständig aus dem offiziellen NetScaler NITRO SDK (636 Befehle) statt handgepflegter Liste
+- New: outline, go to definition, find all references, highlight occurrences, rename (F2)
+- New: hover help for commands, parameters and object names
+- New: diagnostics for undefined, unused and duplicate objects and for weak ciphers/protocols (can be switched off)
+- Commands and objects now complete from the official NetScaler NITRO SDK (636 commands) instead of a hand-maintained list
 
 ## 1.0.0 – 2026-11-29
-- Erste Version: Syntax-Highlighting für ns.conf und CLI-Batchdateien (Verben, Bereiche, Objekte, Parameter, Konstanten, IPv4/IPv6, Strings)
-- NetScaler-Expressions in Strings werden eingefärbt (HTTP.REQ…, Methoden, ALT/AND/OR/NOT, &&, ||)
+- First version: syntax highlighting for ns.conf and CLI batch files (verbs, groups, objects, parameters, constants, IPv4/IPv6, strings)
+- NetScaler expressions inside strings are highlighted (HTTP.REQ…, methods, ALT/AND/OR/NOT, &&, ||)
 - Snippets: `ns-lb`, `ns-ssl`, `ns-redirect`, `ns-rewrite`, `ns-cs`
 
-## Vorgeschichte (nur Notepad++)
+## History (Notepad++ only)
 
-- **29.02.2016:** Keyword2 um `http` und `tcp` ergänzt
-- **22.12.2015:** erste Version für Notepad++, Grundlage waren die Keywords von Kenny Baldwin
+- **2016-02-29:** keywords `http` and `tcp` added
+- **2015-12-22:** first version for Notepad++, based on the keywords by Kenny Baldwin

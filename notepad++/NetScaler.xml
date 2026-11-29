@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- NetScaler / Citrix ADC Syntax fuer Notepad++ - Version 2.0.2 - https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/ -->
+<!-- NetScaler / Citrix ADC Syntax for Notepad++ - Version 2.1.0 - https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/ -->
 <NotepadPlus>
     <UserLang name="NetScaler" ext="nsconf" udlVersion="2.1">
         <Settings>

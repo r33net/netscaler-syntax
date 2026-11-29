@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- NetScaler / Citrix ADC Syntax fuer Notepad++ - Version 2.0.2 - https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/ -->
+<!-- NetScaler / Citrix ADC Syntax for Notepad++ - Version 2.1.0 - https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/ -->
 <NotepadPlus>
-    <UserLang name="NetScaler (dunkel)" ext="nsconf" udlVersion="2.1" darkModeTheme="yes">
+    <UserLang name="NetScaler (dark)" ext="nsconf" udlVersion="2.1" darkModeTheme="yes">
         <Settings>
             <Global caseIgnored="no" allowFoldOfComments="no" foldCompact="no" forcePureLC="0" decimalSeparator="0" />
             <Prefix Keywords1="no" Keywords2="no" Keywords3="no" Keywords4="yes" Keywords5="no" Keywords6="yes" Keywords7="yes" Keywords8="no" />

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Erzeugt aus keywords.json:
-  - notepad++/NetScaler.xml          (UDL 2.1, helles Theme)
-  - notepad++/NetScaler-dunkel.xml   (UDL 2.1, dunkles Theme)
+"""Generates from build/keywords.json and build/nitro.json:
+  - notepad++/NetScaler.xml          (UDL 2.1, light theme)
+  - notepad++/NetScaler-dark.xml      (UDL 2.1, dark theme)
   - syntaxes/netscaler.tmLanguage.json
+  - data/commands.json               (hover help and command list)
 """
 import json, re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent   # Repo-Wurzel
+ROOT = Path(__file__).resolve().parent.parent   # repository root
 BUILD = Path(__file__).resolve().parent
 KW = json.loads((BUILD / "keywords.json").read_text())
 VERSION = json.loads((ROOT / "package.json").read_text())["version"]
@@ -22,8 +23,8 @@ def uniq(seq):
     return out
 
 
-# Bereiche und Objekte: offizielle Liste aus dem NITRO SDK (tools/nitro_extract.py → nitro.json)
-# plus die Schreibweisen aus keywords.json (camelCase wie in der ns.conf, wichtig für Notepad++)
+# Groups and objects: official list from the NITRO SDK (build/nitro_extract.py → nitro.json)
+# plus the spellings from keywords.json (camelCase as in ns.conf, needed for Notepad++)
 NITRO = json.loads((BUILD / "nitro.json").read_text())
 nitro_groups = sorted({v["group"] for v in NITRO.values() if v["group"]})
 nitro_objects = sorted({v["object"] for v in NITRO.values() if v["object"]})
@@ -31,7 +32,7 @@ nitro_objects = sorted({v["object"] for v in NITRO.values() if v["object"]})
 verbs = uniq(KW["verbs"])
 groups = uniq(KW["groups"] + nitro_groups)
 objects = [o for o in uniq(KW["objects"] + nitro_objects) if o not in groups]
-# für die case-insensitive VS-Code-Grammatik reicht je Wort eine Schreibweise
+# the case-insensitive VS Code grammar needs only one spelling per word
 groups_ci = uniq([g.lower() for g in groups])
 objects_ci = [o for o in uniq([o.lower() for o in objects]) if o not in groups_ci]
 constants = uniq(KW["constants"])
@@ -40,7 +41,7 @@ exprops = uniq(KW["exprOperators"])
 
 # ---------------------------------------------------------------- Notepad++
 THEMES = {
-    "hell": {
+    "light": {
         "DEFAULT": ("000000", 0), "COMMENTS": ("008000", 2), "LINE COMMENTS": ("008000", 2),
         "NUMBERS": ("098658", 0),
         "KEYWORDS1": ("1E58A8", 1),  # Verben (add, set, bind …) – r33net-Blau
@@ -54,7 +55,7 @@ THEMES = {
         "OPERATORS": ("000080", 0),
         "DELIMITERS1": ("A31515", 0),  # "Strings"
     },
-    "dunkel": {
+    "dark": {
         "DEFAULT": ("D4D4D4", 0), "COMMENTS": ("6A9955", 2), "LINE COMMENTS": ("6A9955", 2),
         "NUMBERS": ("B5CEA8", 0),
         "KEYWORDS1": ("C586C0", 1),
@@ -70,7 +71,7 @@ THEMES = {
     },
 }
 
-# Was innerhalb von "…" zusätzlich eingefärbt wird (Bitmaske der UDL)
+# What is additionally highlighted inside "…" (UDL bit mask)
 NEST_K6, NEST_K7, NEST_K8, NEST_OP1 = 0x8000, 0x10000, 0x20000, 0x40000
 STRING_NESTING = NEST_K6 | NEST_K7 | NEST_K8 | NEST_OP1
 
@@ -81,21 +82,21 @@ def esc(s):
 
 def udl(theme_name):
     t = THEMES[theme_name]
-    name = "NetScaler" if theme_name == "hell" else "NetScaler (dunkel)"
-    dark = ' darkModeTheme="yes"' if theme_name == "dunkel" else ""
+    name = "NetScaler" if theme_name == "light" else "NetScaler (dark)"
+    dark = ' darkModeTheme="yes"' if theme_name == "dark" else ""
     kw = {
         1: verbs, 2: groups, 3: objects,
-        4: ["-"],                                  # Prefix: alles, was mit - beginnt
+        4: ["-"],                                  # prefix: everything starting with -
         5: constants,
-        6: [n + "." for n in namespaces],          # Prefix: HTTP.REQ.HEADER …
-        7: ["."],                                  # Prefix: .CONTAINS(…) …
+        6: [n + "." for n in namespaces],          # prefix: HTTP.REQ.HEADER …
+        7: ["."],                                  # prefix: .CONTAINS(…) …
         8: exprops,
     }
     prefix = {4: "yes", 6: "yes", 7: "yes"}
     lines = []
     a = lines.append
     a('<?xml version="1.0" encoding="UTF-8" ?>')
-    a(f'<!-- NetScaler / Citrix ADC Syntax fuer Notepad++ - Version {VERSION} - https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/ -->')
+    a(f'<!-- NetScaler / Citrix ADC Syntax for Notepad++ - Version {VERSION} - https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/ -->')
     a('<NotepadPlus>')
     a(f'    <UserLang name="{name}" ext="nsconf" udlVersion="2.1"{dark}>')
     a('        <Settings>')
@@ -123,7 +124,7 @@ def udl(theme_name):
                    + [f"KEYWORDS{i}" for i in range(1, 9)]
                    + ["OPERATORS", "FOLDER IN CODE1", "FOLDER IN CODE2", "FOLDER IN COMMENT"]
                    + [f"DELIMITERS{i}" for i in range(1, 9)])
-    bg = "FFFFFF" if theme_name == "hell" else "1E1E1E"
+    bg = "FFFFFF" if theme_name == "light" else "1E1E1E"
     for s in style_names:
         fg, fs = t.get(s, t["DEFAULT"])
         nest = STRING_NESTING if s == "DELIMITERS1" else 0
@@ -136,16 +137,16 @@ def udl(theme_name):
 
 npp = ROOT / "notepad++"
 npp.mkdir(exist_ok=True)
-(npp / "NetScaler.xml").write_text(udl("hell"), encoding="utf-8")
-(npp / "NetScaler-dunkel.xml").write_text(udl("dunkel"), encoding="utf-8")
+(npp / "NetScaler.xml").write_text(udl("light"), encoding="utf-8")
+(npp / "NetScaler-dark.xml").write_text(udl("dark"), encoding="utf-8")
 
 # ---------------------------------------------------------------- VS Code
 def alt(words):
-    # längste zuerst, damit HTTP-ECV vor HTTP greift
+    # longest first, so HTTP-ECV wins over HTTP
     return "|".join(re.escape(w).replace("\\-", "-") for w in sorted(words, key=len, reverse=True))
 
-W = r"(?<![\w.-])"   # Wortanfang (kein Buchstabe, Punkt, Bindestrich davor)
-E = r"(?![\w-])"     # Wortende
+W = r"(?<![\w.-])"   # word start (no letter, dot or hyphen before)
+E = r"(?![\w-])"     # word end
 
 grammar = {
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
@@ -165,7 +166,7 @@ grammar = {
             "captures": {"1": {"name": "punctuation.definition.comment.netscaler"}},
         },
         "feature-line": {
-            "comment": "enable/disable ns feature|mode LB CS SSL …: Namen als Konstanten",
+            "comment": "enable/disable ns feature|mode LB CS SSL …: names as constants",
             "match": r"^\s*(?i:(enable|disable))\s+(?i:(ns))\s+(?i:(feature|mode))\b(.*)$",
             "captures": {
                 "1": {"name": "keyword.control.verb.netscaler"},
@@ -178,7 +179,7 @@ grammar = {
             },
         },
         "command": {
-            "comment": "Befehlskopf: Verb [Bereich] [Objekt], z. B. 'add lb vserver' oder 'bind serviceGroup'",
+            "comment": "command head: verb [group] [object], e.g. 'add lb vserver' or 'bind serviceGroup'",
             "match": (r"^\s*(?i:(" + alt(verbs) + r"))\b"
                       r"(?:\s+(?i:(" + alt(groups_ci) + r"))(?=\s|$))?"
                       r"(?:\s+(?i:(" + alt(objects_ci + groups_ci) + r"))(?=\s|$))?"),
@@ -200,11 +201,11 @@ grammar = {
         },
         "parameter": {
             "match": W + r"(-)[A-Za-z][A-Za-z0-9_]*",
-            # zweiter Scope als Rückfall für Farbschemata ohne variable.parameter (z. B. "Dark (Visual Studio)")
+            # second scope as fallback for themes without variable.parameter (e.g. "Dark (Visual Studio)")
             "name": "entity.other.attribute-name.netscaler variable.parameter.netscaler",
         },
         "constant": {
-            "match": W + "(?:" + alt(constants) + r")(?![\w.-])",   # nicht in TLS1.2-… o. ä.
+            "match": W + "(?:" + alt(constants) + r")(?![\w.-])",   # not inside TLS1.2-… etc.
             "name": "constant.language.netscaler",
         },
         "ipv4": {
@@ -232,7 +233,7 @@ grammar = {
             ],
         },
         "expr-inner-string": {
-            "comment": "Escapte Strings in Expressions: \\\"Host\\\"",
+            "comment": "escaped strings inside expressions: \\\"Host\\\"",
             "begin": r'\\"',
             "end": r'\\"',
             "name": "string.quoted.double.inner.netscaler",
@@ -257,7 +258,7 @@ vs = ROOT / "syntaxes"
 vs.mkdir(parents=True, exist_ok=True)
 (vs / "netscaler.tmLanguage.json").write_text(json.dumps(grammar, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-# ---------------------------------------------------------------- Daten für Hover/Analyse
+# ---------------------------------------------------------------- data for hover/analysis
 def short(t, n=600):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " …"
 
@@ -270,5 +271,5 @@ data = {
 (ROOT / "data").mkdir(exist_ok=True)
 (ROOT / "data" / "commands.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-print(f"Version {VERSION}: {len(verbs)} Verben, {len(groups)} Bereiche, {len(objects)} Objekte, "
-      f"{len(constants)} Konstanten, {len(namespaces)} Namespaces")
+print(f"Version {VERSION}: {len(verbs)} verbs, {len(groups)} groups, {len(objects)} objects, "
+      f"{len(constants)} constants, {len(namespaces)} namespaces")

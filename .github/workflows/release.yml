@@ -1,6 +1,6 @@
-# Veröffentlicht eine neue Version, sobald auf GitHub ein Release veröffentlicht wird
-# (Releases → Draft a new release → Tag v<version> anlegen → Publish release):
-# Test → .vsix bauen → Dateien ans Release hängen → Open VSX / Marketplace (Trusted Publishing, kein Token)
+# Publishes a new version when a GitHub release is published
+# (Releases → Draft a new release → create tag v<version> → Publish release):
+# test → build .vsix → attach files to the release → Open VSX / Marketplace (trusted publishing, no token)
 name: Release
 
 on:
@@ -9,7 +9,7 @@ on:
 
 permissions:
   contents: write   # GitHub-Release anlegen
-  id-token: write   # OIDC-Token für Open VSX Trusted Publishing
+  id-token: write   # OIDC token for trusted publishing
 
 jobs:
   release:
@@ -21,12 +21,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Version prüfen (Tag = package.json)
+      - name: Check version (tag = package.json)
         run: |
           V=$(node -p "require('./package.json').version")
           TAG="${{ github.event.release.tag_name }}"
           if [ "v$V" != "$TAG" ]; then
-            echo "Tag $TAG passt nicht zu package.json ($V)"; exit 1
+            echo "Tag $TAG does not match package.json ($V)"; exit 1
           fi
           echo "TAG=$TAG" >> "$GITHUB_ENV"
           echo "VERSION=$V" >> "$GITHUB_ENV"
@@ -34,32 +34,32 @@ jobs:
       - name: Test
         run: node test/analyze.test.js
 
-      - name: Paket bauen
+      - name: Build package
         run: npx --yes @vscode/vsce package -o netscaler-syntax-$VERSION.vsix
 
-      - name: Dateien ans Release hängen
+      - name: Attach files to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # zusätzlich ohne Versionsnummer, damit feste Links funktionieren:
+          # also without version number, so fixed links keep working:
           # https://github.com/r33net/netscaler-syntax/releases/latest/download/netscaler-syntax.vsix
           cp netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix
           gh release upload "$TAG" --clobber \
-            netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix notepad++/NetScaler.xml notepad++/NetScaler-dunkel.xml
-          # Release-Text aus dem CHANGELOG, falls beim Anlegen leer gelassen
+            netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix notepad++/NetScaler.xml notepad++/NetScaler-dark.xml
+          # release notes from CHANGELOG if left empty
           if [ -z "$(gh release view "$TAG" --json body -q .body)" ]; then
             awk "/^## $VERSION/{f=1;next} /^## /{f=0} f" CHANGELOG.md > notes.md
             gh release edit "$TAG" --notes-file notes.md
           fi
 
-      # Veröffentlichen erst, wenn der Trusted Publisher beim jeweiligen Marktplatz eingerichtet ist:
+      # Publish only once the trusted publisher is set up on the marketplace:
       # GitHub → Settings → Secrets and variables → Actions → Variables
       #   PUBLISH_OPENVSX = true      (Open VSX, Namespace r33net)
       #   PUBLISH_MARKETPLACE = true  (Visual Studio Marketplace, Publisher r33net)
-      - name: Auf Open VSX veröffentlichen
+      - name: Publish to Open VSX
         if: vars.PUBLISH_OPENVSX == 'true'
         run: npx --yes ovsx@latest publish netscaler-syntax-$VERSION.vsix --trusted-publishing
 
-      - name: Im Visual Studio Marketplace veröffentlichen
+      - name: Publish to Visual Studio Marketplace
         if: vars.PUBLISH_MARKETPLACE == 'true'
         run: npx --yes @vscode/vsce publish --oidc --packagePath netscaler-syntax-$VERSION.vsix
