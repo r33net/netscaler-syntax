@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 – 2026-11-29
+- README: links to the new blog post URL (English and German), demo GIF only
+- First release published automatically to Open VSX as well
+
 ## 2.1.0 – 2026-11-29
 - English and German: diagnostics, hover texts, settings and description follow the VS Code display language
 - README in English with a German section below, keyboard shortcuts, snippets and diagnostics as tables; CONTRIBUTING and code comments in English
