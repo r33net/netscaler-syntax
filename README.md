@@ -33,7 +33,8 @@ Automatisch erkannt werden `ns.conf`, `ns.conf.*`, `*.nsconf` und Dateien, die m
 
 ## Installation
 
-- **VS Code, VSCodium, Cursor, Windsurf:** in den Erweiterungen nach „NetScaler Syntax“ suchen bzw. über [Open VSX](https://open-vsx.org/extension/r33net/netscaler-syntax)
+- **VS Code:** in den Erweiterungen nach „NetScaler Syntax“ suchen oder [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=r33net.netscaler-syntax) · `code --install-extension r33net.netscaler-syntax`
+- **VSCodium, Cursor, Windsurf:** in den Erweiterungen suchen oder [Open VSX](https://open-vsx.org/extension/r33net/netscaler-syntax)
 - **Manuell:** `.vsix` aus den [Releases](https://github.com/r33net/netscaler-syntax/releases) laden → Erweiterungen → `…` → *Install from VSIX…*
 - **Notepad++:** `NetScaler.xml` (helles Theme) oder `NetScaler-dunkel.xml` (dunkles Theme) aus [`notepad++/`](notepad++/) bzw. den Releases laden → *Sprachen → Benutzerdefinierte Sprache → Eigene Sprache definieren … → Importieren …* → Notepad++ neu starten
 
