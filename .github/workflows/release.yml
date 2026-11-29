@@ -1,10 +1,11 @@
-# Veröffentlicht eine neue Version, sobald ein Tag v* gepusht wird:
-# .vsix bauen → Open VSX (Trusted Publishing, kein Token) → GitHub-Release mit .vsix und Notepad++-Dateien
+# Veröffentlicht eine neue Version, sobald auf GitHub ein Release veröffentlicht wird
+# (Releases → Draft a new release → Tag v<version> anlegen → Publish release):
+# Test → .vsix bauen → Dateien ans Release hängen → Open VSX / Marketplace (Trusted Publishing, kein Token)
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
 
 permissions:
   contents: write   # GitHub-Release anlegen
@@ -23,9 +24,11 @@ jobs:
       - name: Version prüfen (Tag = package.json)
         run: |
           V=$(node -p "require('./package.json').version")
-          if [ "v$V" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME passt nicht zu package.json ($V)"; exit 1
+          TAG="${{ github.event.release.tag_name }}"
+          if [ "v$V" != "$TAG" ]; then
+            echo "Tag $TAG passt nicht zu package.json ($V)"; exit 1
           fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
           echo "VERSION=$V" >> "$GITHUB_ENV"
 
       - name: Test
@@ -34,17 +37,20 @@ jobs:
       - name: Paket bauen
         run: npx --yes @vscode/vsce package -o netscaler-syntax-$VERSION.vsix
 
-      - name: GitHub-Release anlegen
+      - name: Dateien ans Release hängen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          awk "/^## $VERSION/{f=1;next} /^## /{f=0} f" CHANGELOG.md > notes.md
           # zusätzlich ohne Versionsnummer, damit feste Links funktionieren:
           # https://github.com/r33net/netscaler-syntax/releases/latest/download/netscaler-syntax.vsix
           cp netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix
-          gh release create "$GITHUB_REF_NAME" \
-            netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix notepad++/NetScaler.xml notepad++/NetScaler-dunkel.xml \
-            --title "$GITHUB_REF_NAME" --notes-file notes.md
+          gh release upload "$TAG" --clobber \
+            netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix notepad++/NetScaler.xml notepad++/NetScaler-dunkel.xml
+          # Release-Text aus dem CHANGELOG, falls beim Anlegen leer gelassen
+          if [ -z "$(gh release view "$TAG" --json body -q .body)" ]; then
+            awk "/^## $VERSION/{f=1;next} /^## /{f=0} f" CHANGELOG.md > notes.md
+            gh release edit "$TAG" --notes-file notes.md
+          fi
 
       # Veröffentlichen erst, wenn der Trusted Publisher beim jeweiligen Marktplatz eingerichtet ist:
       # GitHub → Settings → Secrets and variables → Actions → Variables

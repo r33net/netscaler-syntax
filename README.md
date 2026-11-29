@@ -68,13 +68,9 @@ python3 build/nitro_extract.py /tmp/nitro
 python3 build/build.py
 ```
 
-**Neue Version veröffentlichen:** Version in `package.json` und `CHANGELOG.md` anpassen, committen, dann Tag setzen und pushen:
+**Neue Version veröffentlichen:** Version in `package.json` und `CHANGELOG.md` anpassen und committen. Dann auf GitHub unter *Releases → Draft a new release* den Tag `v<version>` (z. B. `v2.0.2`) neu anlegen und *Publish release* klicken – den Text kann man leer lassen, er kommt dann aus dem CHANGELOG.
 
-```bash
-git tag v2.0.2 && git push origin v2.0.2
-```
-
-Die GitHub Action `release.yml` baut die `.vsix`, legt ein GitHub-Release mit `.vsix` und Notepad++-Dateien an und veröffentlicht per Trusted Publishing (ohne Token) auf Open VSX und im Visual Studio Marketplace. Die beiden Marktplätze sind über Repository-Variablen schaltbar (*Settings → Secrets and variables → Actions → Variables*): `PUBLISH_OPENVSX=true`, `PUBLISH_MARKETPLACE=true` – erst setzen, wenn dort der Trusted Publisher für `release.yml` eingetragen ist.
+Die GitHub Action `release.yml` baut die `.vsix`, hängt `.vsix` und Notepad++-Dateien ans Release und veröffentlicht per Trusted Publishing (ohne Token) auf Open VSX und im Visual Studio Marketplace. Die beiden Marktplätze sind über Repository-Variablen schaltbar (*Settings → Secrets and variables → Actions → Variables*): `PUBLISH_OPENVSX=true`, `PUBLISH_MARKETPLACE=true` – erst setzen, wenn dort der Trusted Publisher für `release.yml` eingetragen ist.
 
 ## English
 
