@@ -6,7 +6,12 @@ const { analyze, tokenAt, nameAt } = require('./lib/analyze');
 const { commands } = require('./lib/parser');
 
 const LANG = 'netscaler';
-const CLI_REF = 'https://developer-docs.netscaler.com/us/en/adc-command-reference-int/current-release.html';
+const CLI_REF = 'https://developer-docs.netscaler.com/us/en/adc-command-reference-int/current-release';
+// Deep link into the CLI reference, e.g. …/lb-vserver.html#add-lb-vserver
+const refUrl = (verb, key) => {
+  const page = key.replace(/\s+/g, '-');
+  return `${CLI_REF}/${page}.html#${verb}-${page}`;
+};
 const cache = new Map(); // uri -> {version, result}
 
 function config() {
@@ -93,14 +98,14 @@ function hover(doc, pos) {
   if (!info) return null;
   const idx = at.cmd.head.indexOf(at.tok);
   if (idx > 0) {
-    md.appendMarkdown(`**${at.cmd.verb} ${at.cmd.key}**\n\n${info.d}\n\n[${vscode.l10n.t('CLI reference')}](${CLI_REF})`);
+    md.appendMarkdown(`**${at.cmd.verb} ${at.cmd.key}**\n\n${info.d}\n\n[${vscode.l10n.t('CLI reference: {0}', `${at.cmd.verb} ${at.cmd.key}`)}](${refUrl(at.cmd.verb, at.cmd.key)})`);
     return new vscode.Hover(md);
   }
   const p = at.cmd.params.find((x) => x.nameTok === at.tok);
   if (p) {
     const d = info.p[p.name];
     if (!d) return null;
-    md.appendMarkdown(`**${at.tok.text}** · ${at.cmd.key}\n\n${d}`);
+    md.appendMarkdown(`**${at.tok.text}** · ${at.cmd.key}\n\n${d}\n\n[${vscode.l10n.t('CLI reference: {0}', `${at.cmd.verb} ${at.cmd.key}`)}](${refUrl(at.cmd.verb, at.cmd.key)})`);
     return new vscode.Hover(md);
   }
   return null;

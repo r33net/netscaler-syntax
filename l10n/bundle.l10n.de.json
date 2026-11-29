@@ -7,7 +7,7 @@
   "line {0}": "Zeile {0}",
   "1 reference – `Shift+F12` shows all": "1 Verwendung – `Shift+F12` zeigt alle",
   "{0} references – `Shift+F12` shows all": "{0} Verwendungen – `Shift+F12` zeigt alle",
-  "CLI reference": "CLI-Referenz",
   "This is not the name of an object defined in this file.": "Hier steht kein Objektname, der in dieser Datei angelegt wird.",
-  "Allowed: letters, digits and _ # . : @ = - (no spaces), starting with a letter, digit or _.": "Erlaubt: Buchstaben, Ziffern und _ # . : @ = - (keine Leerzeichen), Anfang mit Buchstabe, Ziffer oder _."
+  "Allowed: letters, digits and _ # . : @ = - (no spaces), starting with a letter, digit or _.": "Erlaubt: Buchstaben, Ziffern und _ # . : @ = - (keine Leerzeichen), Anfang mit Buchstabe, Ziffer oder _.",
+  "CLI reference: {0}": "CLI-Referenz: {0}"
 }
