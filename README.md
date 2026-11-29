@@ -74,7 +74,7 @@ python3 build/build.py
 git tag v2.0.2 && git push origin v2.0.2
 ```
 
-Die GitHub Action `release.yml` baut die `.vsix`, veröffentlicht sie per Trusted Publishing (ohne Token) auf Open VSX und legt ein GitHub-Release mit `.vsix` und Notepad++-Dateien an.
+Die GitHub Action `release.yml` baut die `.vsix`, legt ein GitHub-Release mit `.vsix` und Notepad++-Dateien an und veröffentlicht per Trusted Publishing (ohne Token) auf Open VSX und im Visual Studio Marketplace. Die beiden Marktplätze sind über Repository-Variablen schaltbar (*Settings → Secrets and variables → Actions → Variables*): `PUBLISH_OPENVSX=true`, `PUBLISH_MARKETPLACE=true` – erst setzen, wenn dort der Trusted Publisher für `release.yml` eingetragen ist.
 
 ## English
 

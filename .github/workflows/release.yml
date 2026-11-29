@@ -34,9 +34,6 @@ jobs:
       - name: Paket bauen
         run: npx --yes @vscode/vsce package -o netscaler-syntax-$VERSION.vsix
 
-      - name: Auf Open VSX veröffentlichen
-        run: npx --yes ovsx@latest publish netscaler-syntax-$VERSION.vsix --trusted-publishing
-
       - name: GitHub-Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,3 +45,15 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix notepad++/NetScaler.xml notepad++/NetScaler-dunkel.xml \
             --title "$GITHUB_REF_NAME" --notes-file notes.md
+
+      # Veröffentlichen erst, wenn der Trusted Publisher beim jeweiligen Marktplatz eingerichtet ist:
+      # GitHub → Settings → Secrets and variables → Actions → Variables
+      #   PUBLISH_OPENVSX = true      (Open VSX, Namespace r33net)
+      #   PUBLISH_MARKETPLACE = true  (Visual Studio Marketplace, Publisher r33net)
+      - name: Auf Open VSX veröffentlichen
+        if: vars.PUBLISH_OPENVSX == 'true'
+        run: npx --yes ovsx@latest publish netscaler-syntax-$VERSION.vsix --trusted-publishing
+
+      - name: Im Visual Studio Marketplace veröffentlichen
+        if: vars.PUBLISH_MARKETPLACE == 'true'
+        run: npx --yes @vscode/vsce publish --oidc --packagePath netscaler-syntax-$VERSION.vsix
