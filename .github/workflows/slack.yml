@@ -1,0 +1,137 @@
+# Sends repository activity to Slack: pushes to main, pull requests, issues and comments,
+# releases, failed workflow runs, new stars and forks.
+# Requires the repository secret SLACK_WEBHOOK_URL (Settings → Secrets and variables → Actions).
+# Without the secret the workflow ends silently.
+#
+# pull_request_target instead of pull_request: PRs from forks/Dependabot get no secrets otherwise.
+# Safe here because no code from the pull request is checked out or run – only titles/links
+# from the event payload are read.
+name: Slack notifications
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, reopened, closed]
+  issues:
+    types: [opened, reopened, closed]
+  issue_comment:
+    types: [created]
+  release:
+    types: [published]
+  workflow_run:
+    workflows: [Release, Test]
+    types: [completed]
+  watch:
+    types: [started]
+  fork:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send to Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then echo "Secret SLACK_WEBHOOK_URL missing – nothing sent."; exit 0; fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          ev = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          name = os.environ["GITHUB_EVENT_NAME"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          owner = repo.split("/")[0]
+          short = repo.split("/")[-1]
+
+          def esc(t):  # escape Slack control characters
+              return (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+          def link(url, label):
+              return f"<{url}|{esc(label)}>"
+
+          text, color = None, "#1E58A8"
+          action = ev.get("action")
+          sender = (ev.get("sender") or {}).get("login", "?")
+
+          if name == "push":
+              commits = ev.get("commits") or []
+              if not commits:
+                  raise SystemExit(0)
+              lines = [f"• <{c['url']}|{c['id'][:7]}> {esc(c['message'].splitlines()[0])[:120]} – _{esc(c.get('author', {}).get('name', ''))}_"
+                       for c in commits[-10:]]
+              more = f"\n… und {len(commits) - 10} weitere" if len(commits) > 10 else ""
+              n = len(commits)
+              text = (f":pencil2: *{short}*: {n} {'Änderung' if n == 1 else 'Änderungen'} auf `main` "
+                      f"(<{ev.get('compare', '')}|vergleichen>)\n" + "\n".join(lines) + more)
+              color = "#2E9E5B"
+
+          elif name == "pull_request_target":
+              pr = ev["pull_request"]
+              l = link(pr["html_url"], f"#{pr['number']} {pr['title']}")
+              if action in ("opened", "reopened"):
+                  text = f":arrows_counterclockwise: *{short}*: neuer Pull Request von {esc(pr['user']['login'])}\n{l}"
+                  color = "#E3A008"
+              elif action == "closed":
+                  text = (f":white_check_mark: *{short}*: Pull Request übernommen – {l}" if pr.get("merged")
+                          else f":x: *{short}*: Pull Request geschlossen – {l}")
+                  color = "#2E9E5B" if pr.get("merged") else "#8A94A6"
+
+          elif name == "issues":
+              iss = ev["issue"]
+              l = link(iss["html_url"], f"#{iss['number']} {iss['title']}")
+              if action in ("opened", "reopened"):
+                  body = esc((iss.get("body") or "").strip())[:400]
+                  text = (f":speech_balloon: *{short}*: {'neues' if action == 'opened' else 'wieder geöffnetes'} Issue von {esc(iss['user']['login'])}\n{l}"
+                          + (f"\n>{body.replace(chr(10), chr(10) + '>')}" if body else ""))
+                  color = "#E3A008"
+              elif action == "closed" and sender != owner:
+                  text = f":heavy_check_mark: *{short}*: Issue geschlossen von {esc(sender)} – {l}"
+                  color = "#8A94A6"
+
+          elif name == "issue_comment":
+              c, iss = ev["comment"], ev["issue"]
+              if c["user"]["login"] == owner or c["user"]["login"].endswith("[bot]"):
+                  raise SystemExit(0)  # own comments and bots: no message
+              body = esc(c.get("body", "").strip())[:400].replace("\n", "\n>")
+              text = (f":speech_balloon: *{short}*: Kommentar von {esc(c['user']['login'])} zu "
+                      f"{link(c['html_url'], '#' + str(iss['number']) + ' ' + iss['title'])}\n>{body}")
+              color = "#E3A008"
+
+          elif name == "release":
+              r = ev["release"]
+              text = (f":rocket: *{short}*: Release {link(r['html_url'], r['tag_name'])} veröffentlicht – "
+                      f"die Action baut und veröffentlicht jetzt auf Marketplace/Open VSX.")
+
+          elif name == "workflow_run":
+              run = ev["workflow_run"]
+              wf, concl = run["name"], run.get("conclusion")
+              runlink = link(run["html_url"], f"{wf} #{run['run_number']}")
+              if concl == "success" and wf == "Release":
+                  text = (f":white_check_mark: *{short}*: {runlink} erfolgreich – neue Version ist im "
+                          f"<https://marketplace.visualstudio.com/items?itemName=r33net.netscaler-syntax|Marketplace> und auf "
+                          f"<https://open-vsx.org/extension/r33net/netscaler-syntax|Open VSX> (kann ein paar Minuten dauern).")
+                  color = "#2E9E5B"
+              elif concl in ("failure", "timed_out", "startup_failure"):
+                  text = f":rotating_light: *{short}*: {runlink} fehlgeschlagen ({esc(run.get('head_branch') or '')}) – bitte Log ansehen."
+                  color = "#D64545"
+
+          elif name == "watch":
+              text = f":star: *{short}*: neuer Stern von {esc(sender)} ({ev['repository'].get('stargazers_count', '?')} insgesamt)"
+
+          elif name == "fork":
+              f = ev.get("forkee") or {}
+              text = f":fork_and_knife: *{short}*: geforkt von {esc(sender)} – {link(f.get('html_url', ''), f.get('full_name', ''))}"
+
+          if not text:
+              raise SystemExit(0)
+
+          data = json.dumps({"text": text, "attachments": [{"color": color, "text": "", "footer": f"GitHub · {repo}"}]}).encode()
+          req = urllib.request.Request(os.environ["SLACK_WEBHOOK_URL"], data=data, headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=15) as r:
+              print("Slack:", r.status, r.read().decode())
+          PY
