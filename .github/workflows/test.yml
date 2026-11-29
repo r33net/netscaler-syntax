@@ -1,0 +1,30 @@
+# Bei jedem Push: Test und Prüfung, ob die generierten Dateien zum Stand von build/ passen
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - name: Analyse testen
+        run: node test/analyze.test.js
+      - name: Generierte Dateien aktuell?
+        run: |
+          python3 build/build.py
+          git diff --exit-code -- syntaxes data notepad++ || { echo "Bitte python3 build/build.py ausführen und committen"; exit 1; }
+      - name: Paket baut
+        run: npx --yes @vscode/vsce package -o test.vsix

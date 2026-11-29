@@ -1,0 +1,122 @@
+{
+  "name": "netscaler-syntax",
+  "displayName": "NetScaler Syntax (ns.conf)",
+  "description": "Syntax-Highlighting, Gliederung, Gehe zu Definition, Verwendungen, Umbenennen, Hilfe zu Befehlen und Parametern sowie Hinweise auf Fehler und Altlasten in NetScaler-Konfigurationen (ns.conf).",
+  "version": "2.0.1",
+  "publisher": "r33net",
+  "author": {
+    "name": "Rene",
+    "url": "https://www.r33net.de"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/r33net/netscaler-syntax#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/r33net/netscaler-syntax"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "netscaler",
+    "citrix adc",
+    "ns.conf",
+    "load balancer",
+    "adc",
+    "citrix",
+    "nitro"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "netscaler",
+        "aliases": [
+          "NetScaler",
+          "Citrix ADC",
+          "netscaler"
+        ],
+        "extensions": [
+          ".nsconf"
+        ],
+        "filenames": [
+          "ns.conf"
+        ],
+        "filenamePatterns": [
+          "ns.conf.*",
+          "ns_*.conf",
+          "*.ns.conf",
+          "*.nsbatch"
+        ],
+        "firstLine": "^#NS\\d+\\.\\d+",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "netscaler",
+        "scopeName": "source.netscaler",
+        "path": "./syntaxes/netscaler.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "netscaler",
+        "path": "./snippets/netscaler.json"
+      }
+    ],
+    "configuration": {
+      "title": "NetScaler",
+      "properties": {
+        "netscaler.diagnostics.undefinedObjects": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Nur bei vollständigen Konfigurationen (erste Zeile beginnt mit #NS…)",
+            "Immer, auch in Batchdateien",
+            "Nie"
+          ],
+          "description": "Warnen, wenn an ein Objekt gebunden wird, das in der Datei nicht angelegt ist (z. B. Tippfehler im Namen)."
+        },
+        "netscaler.diagnostics.unusedObjects": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Nur bei vollständigen Konfigurationen (erste Zeile beginnt mit #NS…)",
+            "Immer",
+            "Nie"
+          ],
+          "description": "Angelegte, aber nirgends verwendete Objekte (Server, Service Groups, Monitore, Policies, Actions, Zertifikate …) ausgegraut anzeigen."
+        },
+        "netscaler.diagnostics.weakCrypto": {
+          "type": "boolean",
+          "default": true,
+          "description": "Vor schwachen Ciphern (RC4, DES/3DES, MD5, EXPORT, NULL) und aktiviertem SSLv3/TLS 1.0/TLS 1.1 warnen."
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "bugs": {
+    "url": "https://github.com/r33net/netscaler-syntax/issues"
+  },
+  "scripts": {
+    "build": "python3 build/build.py",
+    "test": "node test/analyze.test.js",
+    "package": "npx @vscode/vsce package"
+  }
+}

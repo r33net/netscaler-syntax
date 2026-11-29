@@ -1,0 +1,7 @@
+NetScaler Syntax (ns.conf) – © 2015–2026 Rene, r33net.de, MIT-Lizenz (siehe LICENSE)
+
+Die Befehls- und Parameterbeschreibungen in data/commands.json stammen aus dem
+offiziellen NetScaler NITRO Go SDK (https://github.com/netscaler/adc-nitro-go),
+Copyright (c) Citrix Systems, Inc., lizenziert unter der Apache License 2.0
+(siehe data/LICENSE-NITRO-Apache-2.0.txt). Sie wurden automatisch extrahiert
+und gekürzt, inhaltlich aber nicht verändert.

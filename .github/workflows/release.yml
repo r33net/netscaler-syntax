@@ -1,0 +1,47 @@
+# Veröffentlicht eine neue Version, sobald ein Tag v* gepusht wird:
+# .vsix bauen → Open VSX (Trusted Publishing, kein Token) → GitHub-Release mit .vsix und Notepad++-Dateien
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # GitHub-Release anlegen
+  id-token: write   # OIDC-Token für Open VSX Trusted Publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Version prüfen (Tag = package.json)
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if [ "v$V" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME passt nicht zu package.json ($V)"; exit 1
+          fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+
+      - name: Test
+        run: node test/analyze.test.js
+
+      - name: Paket bauen
+        run: npx --yes @vscode/vsce package -o netscaler-syntax-$VERSION.vsix
+
+      - name: Auf Open VSX veröffentlichen
+        run: npx --yes ovsx@latest publish netscaler-syntax-$VERSION.vsix --trusted-publishing
+
+      - name: GitHub-Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk "/^## $VERSION/{f=1;next} /^## /{f=0} f" CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" \
+            netscaler-syntax-$VERSION.vsix notepad++/NetScaler.xml notepad++/NetScaler-dunkel.xml \
+            --title "$GITHUB_REF_NAME" --notes-file notes.md

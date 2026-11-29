@@ -1,0 +1,78 @@
+{
+  "_info": "Gemeinsame Wortlisten für Notepad++ (UDL) und VS Code (TextMate). Generiert wird mit build.py.",
+  "verbs": [
+    "add", "set", "unset", "bind", "unbind", "rm", "enable", "disable", "show", "stat",
+    "link", "unlink", "rename", "save", "clear", "reset", "sync", "apply", "force",
+    "update", "import", "export", "create", "kill", "send", "shell", "reboot", "shutdown",
+    "diff", "batch", "flush", "renumber", "change", "install", "run", "start", "stop",
+    "restart", "join", "query", "ping", "ping6", "traceroute", "traceroute6", "nslookup",
+    "dig", "expire", "convert", "check", "prune", "unlock", "rotate", "restore",
+    "mitigate", "config", "exit", "quit", "whoami", "help", "man", "history"
+  ],
+  "groups": [
+    "ns", "lb", "cs", "gslb", "ssl", "dns", "vpn", "aaa", "authentication", "authorization",
+    "audit", "cache", "cmp", "rewrite", "responder", "appfw", "appflow", "appqoe", "bot",
+    "cr", "policy", "tm", "system", "snmp", "ha", "cluster", "filter", "transform",
+    "spillover", "feo", "ica", "rdp", "lsn", "ipsec", "ipsecalg", "route", "route6", "vlan",
+    "vrid", "vrid6", "vxlan", "interface", "channel", "arp", "nd6", "ntp", "stream",
+    "subscriber", "smpp", "videooptimization", "tunnel", "api", "network", "db", "dos",
+    "protocol", "pq", "sc", "content", "analytics", "contentinspection", "urlfiltering",
+    "adaptivetcp", "mapbmr", "rnat", "rnat6", "pbr", "pbr6", "acl", "acls", "ns6", "nat64",
+    "bridge", "bridgegroup", "fis", "linkset", "netbridge", "inat", "ipset", "reputation",
+    "ulfd", "user", "apiprotection", "tunneltrafficpolicy", "smartcontrol", "mapdmr",
+    "http", "tcp", "udp", "quic", "ip", "ip6", "kafka", "hanode"
+  ],
+  "objects": [
+    "vserver", "service", "serviceGroup", "servicegroup", "server", "monitor", "policy",
+    "action", "profile", "policylabel", "policyLabel", "certKey", "certkey", "certFile",
+    "certReq", "certLink", "cipher", "cipherSuite", "ecccurve", "dhParam", "crl", "ocspResponder",
+    "ip", "ip6", "feature", "mode", "config", "param", "parameter", "httpProfile",
+    "tcpProfile", "sslProfile", "dnsProfile", "netProfile", "httpParam", "tcpParam",
+    "expression", "patset", "dataset", "stringmap", "limitIdentifier", "limitSelector",
+    "persistenceSession", "persistentSessions", "group", "user", "sessionAction",
+    "sessionPolicy", "ldapAction", "ldapPolicy", "radiusAction", "radiusPolicy",
+    "samlAction", "samlPolicy", "samlIdPProfile", "samlIdPPolicy", "oAuthAction",
+    "oauthAction", "loginSchema", "loginSchemaPolicy", "nameServer", "addRec", "aaaaRec",
+    "cnameRec", "mxRec", "nsRec", "soaRec", "srvRec", "txtRec", "ptrRec", "caaRec", "zone", "view",
+    "simpleacl", "ntpServer", "syslogAction", "syslogPolicy", "nslogAction", "nslogPolicy",
+    "hostName", "license", "rpcNode", "partition", "trafficDomain", "node", "instance",
+    "location", "locationFile", "site", "domain", "member", "binding", "interface",
+    "selector", "contentGroup", "parameterset", "global", "vlan", "route", "route6",
+    "timeout", "timezone", "spParams", "pbr", "acl", "acl6", "weblog", "tcpBufParam",
+    "rateControl", "macro", "assignment", "variable", "callout", "httpCallout",
+    "fipsKey", "keyfile", "file", "intranetApplication", "trafficAction", "trafficPolicy",
+    "portaltheme", "clientlessAccessProfile", "clientlessAccessPolicy", "nextHopServer",
+    "urlPolicy", "vserverbinding", "ipset", "netbridge", "capabilityprofile", "diameter",
+    "learningsettings", "signatures", "fieldType", "confidField", "wsdl", "xmlschema"
+  ],
+  "constants": [
+    "ENABLED", "DISABLED", "ON", "OFF", "YES", "NO", "ALL", "NONE", "ANY", "TRUE", "FALSE",
+    "HTTP", "HTTPS", "SSL", "SSL_BRIDGE", "SSL_TCP", "TCP", "UDP", "DNS", "DNS_TCP", "FTP",
+    "RADIUS", "RDP", "SIP_UDP", "SIP_TCP", "SIP_SSL", "MSSQL", "MYSQL", "ORACLE", "DIAMETER",
+    "SSL_DIAMETER", "SMPP", "SYSLOGTCP", "SYSLOGUDP", "USER_TCP", "USER_SSL_TCP", "RTSP",
+    "NNTP", "SNMP", "QUIC", "QUIC_BRIDGE", "MQTT", "MQTT_TLS", "IPFIX", "LOGSTREAM", "ADNS",
+    "ADNS_TCP", "DHCPRA", "TFTP", "PPTP", "GRE", "IPSEC", "SMTP", "LDAP", "RPCSVR",
+    "ROUNDROBIN", "LEASTCONNECTION", "LEASTRESPONSETIME", "LEASTBANDWIDTH", "LEASTPACKETS",
+    "URLHASH", "DOMAINHASH", "DESTINATIONIPHASH", "SOURCEIPHASH", "SRCIPDESTIPHASH",
+    "SRCIPSRCPORTHASH", "CALLIDHASH", "TOKEN", "CUSTOMLOAD", "LEASTREQUEST", "STATICPROXIMITY",
+    "RTT", "CUSTOMSERVERID", "SOURCEIP", "COOKIEINSERT", "SSLSESSION", "RULE", "DESTIP",
+    "SRCIPDESTIP", "CALLID", "RTSPSID", "DIAMETER", "FIXSESSION", "USERSESSION",
+    "NOREWRITE", "REDIRECT", "RESET", "DROP", "NOOP", "ALLOW", "DENY", "BRIDGE",
+    "PING", "PING-ECV", "HTTP-ECV", "TCP-ECV", "HTTP-INLINE", "HTTPS-ECV", "TCPS", "DNS-TCP",
+    "LDNS-PING", "LDNS-TCP", "LDNS-DNS", "RADIUS_ACCOUNTING", "SNMP", "CITRIX-STOREFRONT",
+    "CITRIX-XD-DDC", "CITRIX-WI-EXTENDED", "SIP-UDP", "SIP-TCP", "STOREFRONT", "USER",
+    "END", "NEXT", "USE_INVOCATION_RESULT", "REQUEST", "RESPONSE", "OVERRIDE", "DEFAULT",
+    "INSERT_HTTP_HEADER", "DELETE_HTTP_HEADER", "REPLACE", "INSERT_AFTER", "INSERT_BEFORE",
+    "DELETE", "REPLACE_ALL", "DELETE_ALL", "RESPONDWITH", "RESPONDWITHHTMLPAGE",
+    "SECONDARY", "PRIMARY", "ADMIN", "STATICARP", "VSRVR", "PASSIVE", "ACTIVE",
+    "TLS1", "TLS11", "TLS12", "TLS13", "SSL3", "FRONTEND", "BACKEND"
+  ],
+  "exprNamespaces": [
+    "HTTP", "CLIENT", "SERVER", "SYS", "TEXT", "DNS", "SSL", "AAA", "TARGET", "ANALYTICS",
+    "SUBSCRIBER", "DIAMETER", "SIP", "SMPP", "MSSQL", "MYSQL", "ORACLE", "RADIUS", "MQTT",
+    "LDAP", "ICA", "BOT", "APPFW", "VAR", "TCP", "UDP", "IP", "IPV6"
+  ],
+  "exprOperators": [
+    "ALT", "AND", "OR", "NOT"
+  ]
+}

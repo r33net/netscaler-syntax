@@ -1,0 +1,16 @@
+# Changelog
+
+## 2.0.1 – 2026-11-29
+- Eigenes Repository: https://github.com/r33net/netscaler-syntax (Fehler und Wünsche bitte als Issue)
+- Veröffentlichung auf Open VSX automatisch per GitHub Action
+
+## 2.0.0 – 2026-11-29
+- Neu: Gliederung, Gehe zu Definition, alle Verwendungen, Markieren, Umbenennen (F2)
+- Neu: Hilfe beim Überfahren für Befehle, Parameter und Objektnamen
+- Neu: Hinweise auf nicht angelegte, ungenutzte und doppelte Objekte sowie schwache Cipher/Protokolle (abschaltbar)
+- Befehle und Objekte jetzt vollständig aus dem offiziellen NetScaler NITRO SDK (636 Befehle) statt handgepflegter Liste
+
+## 1.0.0 – 2026-11-29
+- Erste Version: Syntax-Highlighting für ns.conf und CLI-Batchdateien (Verben, Bereiche, Objekte, Parameter, Konstanten, IPv4/IPv6, Strings)
+- NetScaler-Expressions in Strings werden eingefärbt (HTTP.REQ…, Methoden, ALT/AND/OR/NOT, &&, ||)
+- Snippets: `ns-lb`, `ns-ssl`, `ns-redirect`, `ns-rewrite`, `ns-cs`

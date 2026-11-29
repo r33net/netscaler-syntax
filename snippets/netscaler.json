@@ -1,0 +1,59 @@
+{
+  "LB-VServer mit ServiceGroup": {
+    "prefix": "ns-lb",
+    "description": "Server, ServiceGroup, Monitor-Bindung und LB-VServer",
+    "body": [
+      "add server ${1:srv_web01} ${2:10.0.0.11}",
+      "add serviceGroup ${3:sg_web_http} ${4|HTTP,SSL,TCP,SSL_BRIDGE|}",
+      "bind serviceGroup ${3} ${1} ${5:80}",
+      "bind serviceGroup ${3} -monitorName ${6:http}",
+      "add lb vserver ${7:vs_web_http} ${4} ${8:192.0.2.10} ${9:80} -persistenceType ${10|NONE,COOKIEINSERT,SOURCEIP,SSLSESSION|} -lbMethod ${11|LEASTCONNECTION,ROUNDROBIN|}",
+      "bind lb vserver ${7} ${3}",
+      "$0"
+    ]
+  },
+  "SSL-Offload LB-VServer": {
+    "prefix": "ns-ssl",
+    "description": "Zertifikat, SSL-VServer mit Profil und Zertifikatsbindung",
+    "body": [
+      "add ssl certKey ${1:ck_www_example_de} -cert ${2:www.example.de.pem} -key ${3:www.example.de.key}",
+      "add lb vserver ${4:vs_www_ssl} SSL ${5:192.0.2.10} 443 -persistenceType NONE -lbMethod LEASTCONNECTION",
+      "set ssl vserver ${4} -sslProfile ${6:ns_default_ssl_profile_secure_frontend}",
+      "bind ssl vserver ${4} -certkeyName ${1}",
+      "bind lb vserver ${4} ${7:sg_web_http}",
+      "$0"
+    ]
+  },
+  "HTTP→HTTPS-Redirect (Responder)": {
+    "prefix": "ns-redirect",
+    "description": "Responder-Action/Policy für die Weiterleitung auf HTTPS, gebunden an einen HTTP-VServer",
+    "body": [
+      "add responder action ${1:act_redirect_https} redirect \"\\\"https://\\\" + HTTP.REQ.HOSTNAME.HTTP_URL_SAFE + HTTP.REQ.URL.PATH_AND_QUERY.HTTP_URL_SAFE\" -responseStatusCode 301",
+      "add responder policy ${2:pol_redirect_https} true ${1}",
+      "add lb vserver ${3:vs_www_http_redirect} HTTP ${4:192.0.2.10} 80",
+      "bind lb vserver ${3} -policyName ${2} -priority 100 -gotoPriorityExpression END -type REQUEST",
+      "$0"
+    ]
+  },
+  "Rewrite: Header einfügen": {
+    "prefix": "ns-rewrite",
+    "description": "Rewrite-Action/Policy, die einen HTTP-Header in die Antwort einfügt",
+    "body": [
+      "add rewrite action ${1:act_hsts} insert_http_header ${2:Strict-Transport-Security} \"\\\"${3:max-age=31536000}\\\"\"",
+      "add rewrite policy ${4:pol_hsts} \"!HTTP.RES.HEADER(\\\"${2}\\\").EXISTS\" ${1}",
+      "bind lb vserver ${5:vs_www_ssl} -policyName ${4} -priority 100 -gotoPriorityExpression NEXT -type RESPONSE",
+      "$0"
+    ]
+  },
+  "Content Switching": {
+    "prefix": "ns-cs",
+    "description": "CS-VServer mit Action/Policy, die nach Hostname auf einen LB-VServer schaltet",
+    "body": [
+      "add cs vserver ${1:cs_www_ssl} SSL ${2:192.0.2.20} 443",
+      "add cs action ${3:csa_app} -targetLBVserver ${4:vs_app_ssl}",
+      "add cs policy ${5:csp_app} -rule \"HTTP.REQ.HOSTNAME.SET_TEXT_MODE(IGNORECASE).EQ(\\\"${6:app.example.de}\\\")\" -action ${3}",
+      "bind cs vserver ${1} -policyName ${5} -priority 100",
+      "$0"
+    ]
+  }
+}
