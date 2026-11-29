@@ -6,9 +6,12 @@ Ausführliche Beschreibung mit Beispielen: [r33net.de – NetScaler-Syntax hervo
 
 *English summary below.*
 
-![NetScaler-Konfiguration mit Syntax-Highlighting in VS Code (Theme Dark+)](docs/highlighting.png)
+![VS Code mit NetScaler-Konfiguration: Verwendungen, Gliederung, Gehe zu Definition und Hinweise](docs/demo.gif)
 
 ## VS Code: Funktionen
+
+![Syntax-Highlighting im Theme Dark+](docs/highlighting.png)
+
 
 - **Syntax-Highlighting** für Befehle, Bereiche und Objekte (vollständige Liste aus dem offiziellen NITRO SDK), Parameter, Konstanten, IPv4/IPv6 – und **Expressions in Strings** (`HTTP.REQ.HEADER(\"Host\").CONTAINS(…)`, `&&`, `||`, `ALT`)
 - **Gliederung** (`Strg+Shift+O`): alle VServer, Service Groups, Server, Monitore, Policies, Actions, Zertifikate … nach Typ gruppiert
