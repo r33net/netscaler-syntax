@@ -2,7 +2,7 @@
 
 Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) – for **VS Code** (and VSCodium, Cursor, Windsurf …) and **Notepad++**.
 
-**English** · [Deutsch ↓](#deutsch)
+**English** · [Deutsch ↓](#deutsch) · Blog post: [English](https://www.r33net.de/en/netscaler-syntax-hervorheben-im-notepad/) / [Deutsch](https://www.r33net.de/netscaler-syntax-hervorheben-im-notepad/)
 
 ![VS Code with a NetScaler configuration: references, outline, go to definition and diagnostics](docs/demo.gif)
 
