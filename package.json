@@ -2,7 +2,7 @@
   "name": "netscaler-syntax",
   "displayName": "NetScaler Syntax (ns.conf)",
   "description": "Syntax-Highlighting, Gliederung, Gehe zu Definition, Verwendungen, Umbenennen, Hilfe zu Befehlen und Parametern sowie Hinweise auf Fehler und Altlasten in NetScaler-Konfigurationen (ns.conf).",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "publisher": "r33net",
   "author": {
     "name": "Rene",
@@ -47,9 +47,9 @@
           "ns.conf"
         ],
         "filenamePatterns": [
-          "ns.conf.*",
+          "*ns.conf",
+          "*ns.conf.*",
           "ns_*.conf",
-          "*.ns.conf",
           "*.nsbatch"
         ],
         "firstLine": "^#NS\\d+\\.\\d+",

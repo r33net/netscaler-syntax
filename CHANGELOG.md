@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 – 2026-11-29
+- Dateierkennung: alle Dateien, deren Name auf `ns.conf` endet (z. B. `sample-ns.conf`, `kunde_ns.conf`), auch `ns.conf.*`-Backups – vorher griff bei solchen Namen die eingebaute Sprache „Properties“
+- README: Hinweis zu anderen NetScaler-Erweiterungen und zur manuellen Sprachwahl
+
 ## 2.0.1 – 2026-11-29
 - Eigenes Repository: https://github.com/r33net/netscaler-syntax (Fehler und Wünsche bitte als Issue)
 - Veröffentlichung auf Open VSX automatisch per GitHub Action

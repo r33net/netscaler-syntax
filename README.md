@@ -23,7 +23,13 @@ Ausführliche Beschreibung mit Beispielen: [r33net.de – NetScaler-Syntax hervo
   - schwache Cipher (RC4, DES/3DES, MD5, EXPORT, NULL) und aktiviertes SSLv3/TLS 1.0/TLS 1.1
 - **Snippets**: `ns-lb`, `ns-ssl`, `ns-redirect`, `ns-rewrite`, `ns-cs`
 
-Automatisch erkannt werden `ns.conf`, `ns.conf.*`, `*.nsconf` und Dateien, die mit `#NS14.1 …` beginnen. Sonst unten rechts in der Statusleiste die Sprache auf **NetScaler** stellen.
+Automatisch erkannt werden alle Dateien, deren Name auf `ns.conf` endet (`ns.conf`, `sample-ns.conf` …), Backups wie `ns.conf.0` sowie `*.nsconf`. Für andere Dateien unten rechts in der Statusleiste auf die Sprache klicken und **NetScaler** wählen – oder dauerhaft für einen Ordner, in dem nur NetScaler-Konfigurationen liegen (Arbeitsbereich-Einstellungen, `.vscode/settings.json`):
+
+```json
+"files.associations": { "*.conf": "netscaler", "*.txt": "netscaler" }
+```
+
+> **Hinweis:** Bitte nicht gleichzeitig mit einer anderen NetScaler-Erweiterung nutzen, die ebenfalls die Sprache `netscaler` anmeldet (z. B. „ns.conf“). VS Code nimmt dann die Farbregeln einer der beiden Erweiterungen – Gliederung, Hinweise usw. funktionieren zwar, die Farben stammen aber womöglich nicht von dieser Erweiterung.
 
 ### Einstellungen
 
