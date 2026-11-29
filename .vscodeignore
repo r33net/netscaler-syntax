@@ -3,3 +3,4 @@ test/**
 notepad++/**
 .github/**
 **/*.vsix
+.gitignore

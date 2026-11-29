@@ -42,6 +42,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           awk "/^## $VERSION/{f=1;next} /^## /{f=0} f" CHANGELOG.md > notes.md
+          # zusätzlich ohne Versionsnummer, damit feste Links funktionieren:
+          # https://github.com/r33net/netscaler-syntax/releases/latest/download/netscaler-syntax.vsix
+          cp netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix
           gh release create "$GITHUB_REF_NAME" \
-            netscaler-syntax-$VERSION.vsix notepad++/NetScaler.xml notepad++/NetScaler-dunkel.xml \
+            netscaler-syntax-$VERSION.vsix netscaler-syntax.vsix notepad++/NetScaler.xml notepad++/NetScaler-dunkel.xml \
             --title "$GITHUB_REF_NAME" --notes-file notes.md
