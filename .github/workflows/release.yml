@@ -25,7 +25,8 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           TAG="${{ github.event.release.tag_name }}"
-          if [ "v$V" != "$TAG" ]; then
+          # accept "v2.1.0" and "2.1.0"
+          if [ "v$V" != "$TAG" ] && [ "$V" != "$TAG" ]; then
             echo "Tag $TAG does not match package.json ($V)"; exit 1
           fi
           echo "TAG=$TAG" >> "$GITHUB_ENV"
