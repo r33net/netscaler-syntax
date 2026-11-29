@@ -2,7 +2,7 @@
 
 ## 2.1.0 – 2026-11-29
 - English and German: diagnostics, hover texts, settings and description follow the VS Code display language
-- README in English (German version: `README.de.md`), CONTRIBUTING and code comments in English
+- README in English with a German section below, keyboard shortcuts, snippets and diagnostics as tables; CONTRIBUTING and code comments in English
 - Snippet names and descriptions in English
 - Notepad++: dark theme file renamed to `NetScaler-dark.xml` (language "NetScaler (dark)")
 
