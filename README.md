@@ -46,7 +46,7 @@ Fehlt ein Befehl, wird etwas falsch eingefärbt oder gibt es einen Fehlalarm? Bi
 
 ## English
 
-Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) in VS Code and Notepad++: highlighting incl. policy expressions inside strings, document outline, go to definition, find references, rename, hover help for every command and parameter (from the official NITRO SDK), and diagnostics for undefined/unused/duplicate objects and weak ciphers/protocols. Install from Open VSX or the Releases page. Issues welcome.
+Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) in VS Code and Notepad++: highlighting incl. policy expressions inside strings, document outline, go to definition, find references, rename, hover help for every command and parameter (from the official NITRO SDK), and diagnostics for undefined/unused/duplicate objects and weak ciphers/protocols. Install from the Visual Studio Marketplace, Open VSX or the Releases page. Issues welcome.
 
 ## Mitarbeit
 
