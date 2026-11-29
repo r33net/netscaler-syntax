@@ -14,3 +14,8 @@
 - Erste Version: Syntax-Highlighting für ns.conf und CLI-Batchdateien (Verben, Bereiche, Objekte, Parameter, Konstanten, IPv4/IPv6, Strings)
 - NetScaler-Expressions in Strings werden eingefärbt (HTTP.REQ…, Methoden, ALT/AND/OR/NOT, &&, ||)
 - Snippets: `ns-lb`, `ns-ssl`, `ns-redirect`, `ns-rewrite`, `ns-cs`
+
+## Vorgeschichte (nur Notepad++)
+
+- **29.02.2016:** Keyword2 um `http` und `tcp` ergänzt
+- **22.12.2015:** erste Version für Notepad++, Grundlage waren die Keywords von Kenny Baldwin

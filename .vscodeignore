@@ -4,3 +4,5 @@ notepad++/**
 .github/**
 **/*.vsix
 .gitignore
+docs/**
+CONTRIBUTING.md
