@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0 – 2026-11-30
+- New: **language server** `netscaler-language-server` (npm) with outline, go to definition, references, highlight, rename, hover help and diagnostics for Neovim, Vim, Helix, Emacs and other LSP clients – same analysis as the VS Code extension, English and German
+- New: **Vim/Neovim plugin** in this repository – syntax highlighting (incl. policy expressions), file detection and comment string; install with lazy.nvim, vim-plug or `vim.pack`
+
 ## 2.1.1 – 2026-11-29
 - README: links to the new blog post URL (English and German), demo GIF only
 - First release published automatically to Open VSX as well

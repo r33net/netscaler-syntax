@@ -1,2 +1,9 @@
 node_modules/
 *.vsix
+server/node_modules/
+server/lib/
+server/data/
+server/l10n/
+server/LICENSE
+server/NOTICE
+*.tgz

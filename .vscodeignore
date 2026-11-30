@@ -6,3 +6,7 @@ notepad++/**
 .gitignore
 docs/**
 CONTRIBUTING.md
+server/**
+syntax/**
+ftdetect/**
+ftplugin/**

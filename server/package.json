@@ -1,0 +1,50 @@
+{
+  "name": "netscaler-language-server",
+  "version": "2.2.0",
+  "description": "Language server for NetScaler / Citrix ADC configurations (ns.conf): outline, go to definition, references, rename, hover help and diagnostics for Neovim, Vim, Helix, Emacs, Sublime Text and other LSP clients.",
+  "license": "MIT",
+  "author": "Rene (https://www.r33net.de)",
+  "homepage": "https://github.com/r33net/netscaler-syntax#neovim-vim-helix-and-other-editors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/r33net/netscaler-syntax.git",
+    "directory": "server"
+  },
+  "bugs": {
+    "url": "https://github.com/r33net/netscaler-syntax/issues"
+  },
+  "keywords": [
+    "netscaler",
+    "citrix-adc",
+    "ns.conf",
+    "language-server",
+    "lsp",
+    "neovim",
+    "vim",
+    "helix"
+  ],
+  "main": "server.js",
+  "bin": {
+    "netscaler-language-server": "bin/netscaler-language-server"
+  },
+  "files": [
+    "server.js",
+    "bin/",
+    "lib/",
+    "data/",
+    "l10n/",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "prepack": "node scripts/copy-shared.js"
+  },
+  "dependencies": {
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  }
+}

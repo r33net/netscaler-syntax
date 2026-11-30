@@ -22,9 +22,15 @@ jobs:
           python-version: '3.x'
       - name: Test analysis
         run: node test/analyze.test.js
+      - name: Test language server
+        run: |
+          (cd server && npm ci)
+          node test/server.test.js
       - name: Generated files up to date?
         run: |
           python3 build/build.py
-          git diff --exit-code -- syntaxes data notepad++ || { echo "Run python3 build/build.py and commit the result"; exit 1; }
+          git diff --exit-code -- syntaxes data notepad++ syntax ftdetect ftplugin server/package.json || { echo "Run python3 build/build.py and commit the result"; exit 1; }
       - name: Package builds
-        run: npx --yes @vscode/vsce package -o test.vsix
+        run: |
+          npx --yes @vscode/vsce package -o test.vsix
+          (cd server && npm pack --dry-run)

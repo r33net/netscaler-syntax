@@ -1,6 +1,6 @@
 # NetScaler Syntax (ns.conf)
 
-Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) – for **VS Code** (and VSCodium, Cursor, Windsurf …) and **Notepad++**.
+Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) – for **VS Code** (and VSCodium, Cursor, Windsurf …), **Neovim/Vim** and other editors via a **language server**, and **Notepad++**.
 
 **English** · [Deutsch ↓](#deutsch) · Blog post: [English](https://www.r33net.de/en/netscaler-vs-code-syntax-highlighting/) / [Deutsch](https://www.r33net.de/netscaler-vs-code-syntax-highlighting/)
 
@@ -76,6 +76,68 @@ Detected automatically: all files whose name ends with `ns.conf` (`ns.conf`, `sa
 - **Offline:** download the `.vsix` from [Releases](https://github.com/r33net/netscaler-syntax/releases) → Extensions → `…` → *Install from VSIX…*
 - **Notepad++:** download `NetScaler.xml` (light theme) or `NetScaler-dark.xml` (dark theme) from [`notepad++/`](notepad++/) or the Releases → *Language → User Defined Language → Define your language… → Import…* → restart Notepad++
 
+## Neovim, Vim, Helix and other editors
+
+Two parts, usable independently:
+
+- **Syntax highlighting for Vim and Neovim**: this repository is a Vim plugin (`syntax/`, `ftdetect/`, `ftplugin/`). Same file detection as in VS Code, `#` as comment string.
+- **Language server** [`netscaler-language-server`](https://www.npmjs.com/package/netscaler-language-server): outline, go to definition, references, rename, hover help and diagnostics – for every LSP client. Needs Node.js ≥ 18:
+
+```bash
+npm install -g netscaler-language-server
+```
+
+**Neovim (0.11+)**
+
+```lua
+-- syntax highlighting: with lazy.nvim …
+{ "r33net/netscaler-syntax" },
+-- … or with the built-in package manager (Neovim 0.12+)
+vim.pack.add({ "https://github.com/r33net/netscaler-syntax" })
+
+-- language server
+vim.lsp.config("netscaler", {
+  cmd = { "netscaler-language-server", "--stdio" },
+  filetypes = { "netscaler" },
+  root_markers = { ".git" },
+  init_options = { locale = "en" },   -- or "de"
+})
+vim.lsp.enable("netscaler")
+```
+
+Shortcuts are those of your Neovim setup – in Neovim 0.11+ by default: <kbd>Ctrl</kbd>+<kbd>]</kbd> go to definition, `grr` references, `grn` rename, <kbd>K</kbd> hover, `gO` outline, `]d` / `[d` next/previous diagnostic.
+
+**Vim** (with [vim-plug](https://github.com/junegunn/vim-plug) and [vim-lsp](https://github.com/prabirshrestha/vim-lsp))
+
+```vim
+Plug 'r33net/netscaler-syntax'
+au User lsp_setup call lsp#register_server({'name': 'netscaler', 'cmd': ['netscaler-language-server', '--stdio'], 'allowlist': ['netscaler']})
+```
+
+**Helix** (`languages.toml` – language server only, no highlighting)
+
+```toml
+[language-server.netscaler]
+command = "netscaler-language-server"
+args = ["--stdio"]
+
+[[language]]
+name = "netscaler"
+scope = "source.netscaler"
+file-types = [{ glob = "*ns.conf" }, "nsconf"]
+comment-token = "#"
+language-servers = ["netscaler"]
+```
+
+**Emacs** (eglot)
+
+```elisp
+(define-derived-mode netscaler-mode prog-mode "NetScaler" (setq-local comment-start "# "))
+(add-to-list 'auto-mode-alist '("ns\\.conf\\'" . netscaler-mode))
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs '(netscaler-mode "netscaler-language-server" "--stdio")))
+```
+
 ## Bugs and ideas
 
 A command is missing, something is highlighted wrongly or there is a false positive? Please open an [issue](https://github.com/r33net/netscaler-syntax/issues) – ideally with the affected configuration line (without internal names or IP addresses). How to build, test and release: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -86,7 +148,7 @@ A command is missing, something is highlighted wrongly or there is a false posit
 
 # Deutsch
 
-Syntax-Highlighting und Sprachunterstützung für NetScaler-/Citrix-ADC-Konfigurationen (`ns.conf`, CLI-Batchdateien) – für **VS Code** (und VSCodium, Cursor, Windsurf …) sowie **Notepad++**. Ausführliche Beschreibung mit Beispielen im Blog: [r33net.de – NetScaler in VS Code: Syntax-Highlighting, Gliederung und Fehlerprüfung](https://www.r33net.de/netscaler-vs-code-syntax-highlighting/)
+Syntax-Highlighting und Sprachunterstützung für NetScaler-/Citrix-ADC-Konfigurationen (`ns.conf`, CLI-Batchdateien) – für **VS Code** (und VSCodium, Cursor, Windsurf …), **Neovim/Vim** und andere Editoren per **Language Server** sowie **Notepad++**. Ausführliche Beschreibung mit Beispielen im Blog: [r33net.de – NetScaler in VS Code: Syntax-Highlighting, Gliederung und Fehlerprüfung](https://www.r33net.de/netscaler-vs-code-syntax-highlighting/)
 
 ## Funktionen
 
@@ -157,6 +219,19 @@ Automatisch erkannt werden alle Dateien, deren Name auf `ns.conf` endet (`ns.con
 - **VSCodium, Cursor, Windsurf:** in den Erweiterungen suchen oder [Open VSX](https://open-vsx.org/extension/r33net/netscaler-syntax)
 - **Ohne Internet:** `.vsix` aus den [Releases](https://github.com/r33net/netscaler-syntax/releases) laden → Erweiterungen → `…` → *Install from VSIX…*
 - **Notepad++:** `NetScaler.xml` (helles Theme) oder `NetScaler-dark.xml` (dunkles Theme) aus [`notepad++/`](notepad++/) bzw. den Releases laden → *Sprachen → Benutzerdefinierte Sprache → Eigene Sprache definieren … → Importieren …* → Notepad++ neu starten
+
+## Neovim, Vim, Helix und andere Editoren
+
+Zwei Teile, unabhängig voneinander nutzbar:
+
+- **Syntax-Highlighting für Vim und Neovim**: Dieses Repository ist zugleich ein Vim-Plugin (`syntax/`, `ftdetect/`, `ftplugin/`). Gleiche Dateierkennung wie in VS Code, `#` als Kommentarzeichen.
+- **Language Server** [`netscaler-language-server`](https://www.npmjs.com/package/netscaler-language-server): Gliederung, Gehe zu Definition, Verwendungen, Umbenennen, Hilfe beim Überfahren und Hinweise – für jeden LSP-fähigen Editor. Braucht Node.js ≥ 18:
+
+```bash
+npm install -g netscaler-language-server
+```
+
+Einrichtung für Neovim, Vim, Helix und Emacs: siehe [oben im englischen Teil](#neovim-vim-helix-and-other-editors) – die Konfiguration ist dieselbe. Für deutsche Meldungen in Neovim `init_options = { locale = "de" }` setzen (oder `LANG=de_DE…`).
 
 ## Fehler und Wünsche
 

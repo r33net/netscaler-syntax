@@ -1,0 +1,6 @@
+#!/usr/bin/env node
+// Starts the NetScaler language server on stdio (the default for most LSP clients).
+if (!process.argv.some((a) => a.startsWith('--node-ipc') || a.startsWith('--socket') || a.startsWith('--pipe'))) {
+  process.argv.push('--stdio');
+}
+require('../server.js');

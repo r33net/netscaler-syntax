@@ -1,6 +1,6 @@
 # Publishes a new version when a GitHub release is published
 # (Releases → Draft a new release → create tag v<version> → Publish release):
-# test → build .vsix → attach files to the release → Open VSX / Marketplace (trusted publishing, no token)
+# test → build .vsix → attach files to the release → Open VSX / Marketplace / npm (trusted publishing, no token)
 name: Release
 
 on:
@@ -8,7 +8,7 @@ on:
     types: [published]
 
 permissions:
-  contents: write   # GitHub-Release anlegen
+  contents: write   # attach files to the release
   id-token: write   # OIDC token for trusted publishing
 
 jobs:
@@ -33,7 +33,10 @@ jobs:
           echo "VERSION=$V" >> "$GITHUB_ENV"
 
       - name: Test
-        run: node test/analyze.test.js
+        run: |
+          node test/analyze.test.js
+          (cd server && npm ci)
+          node test/server.test.js
 
       - name: Build package
         run: npx --yes @vscode/vsce package -o netscaler-syntax-$VERSION.vsix
@@ -57,6 +60,7 @@ jobs:
       # GitHub → Settings → Secrets and variables → Actions → Variables
       #   PUBLISH_OPENVSX = true      (Open VSX, Namespace r33net)
       #   PUBLISH_MARKETPLACE = true  (Visual Studio Marketplace, Publisher r33net)
+      #   PUBLISH_NPM = true          (npm package netscaler-language-server)
       - name: Publish to Open VSX
         if: vars.PUBLISH_OPENVSX == 'true'
         run: npx --yes ovsx@latest publish netscaler-syntax-$VERSION.vsix --trusted-publishing
@@ -64,3 +68,10 @@ jobs:
       - name: Publish to Visual Studio Marketplace
         if: vars.PUBLISH_MARKETPLACE == 'true'
         run: npx --yes @vscode/vsce publish --oidc --packagePath netscaler-syntax-$VERSION.vsix
+
+      - name: Publish language server to npm
+        if: vars.PUBLISH_NPM == 'true'
+        working-directory: server
+        run: |
+          npm install -g npm@latest   # trusted publishing needs npm >= 11.5
+          npm publish --access public

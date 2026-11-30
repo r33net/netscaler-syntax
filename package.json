@@ -2,7 +2,7 @@
   "name": "netscaler-syntax",
   "displayName": "NetScaler Syntax (ns.conf)",
   "description": "%description%",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "publisher": "r33net",
   "author": {
     "name": "Rene",
