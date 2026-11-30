@@ -367,6 +367,15 @@ if srv.exists():
     if sp.get("version") != VERSION:
         sp["version"] = VERSION
         srv.write_text(json.dumps(sp, indent=2, ensure_ascii=False) + "\n")
+lock = ROOT / "server" / "package-lock.json"
+if lock.exists():
+    lk = json.loads(lock.read_text())
+    root_pkg = lk.get("packages", {}).get("", {})
+    if lk.get("version") != VERSION or root_pkg.get("version") != VERSION:
+        lk["version"] = VERSION
+        if root_pkg:
+            root_pkg["version"] = VERSION
+        lock.write_text(json.dumps(lk, indent=2, ensure_ascii=False) + "\n")
 
 print(f"Version {VERSION}: {len(verbs)} verbs, {len(groups)} groups, {len(objects)} objects, "
       f"{len(constants)} constants, {len(namespaces)} namespaces")
