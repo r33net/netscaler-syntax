@@ -38,8 +38,13 @@ python3 build/nitro_extract.py /tmp/nitro
 python3 build/build.py
 ```
 
+## Demo GIFs
+
+- `docs/demo.gif` (VS Code) is recorded by hand.
+- `docs/neovim-demo.gif` is generated: `python3 build/demo/record_neovim.py` runs Neovim with `build/demo/init.lua` on `build/demo/ns.conf`, plays the key sequence and writes the GIF. Needs Neovim 0.11+ (`NVIM=/path/to/nvim` if not on PATH), `netscaler-language-server` on PATH, `pip install pyte pillow`, ffmpeg and DejaVu fonts.
+
 ## Release a new version
 
 Update the version in `package.json` and add a section to `CHANGELOG.md` (English), run `python3 build/build.py`, commit and push. Then on GitHub go to *Releases → Draft a new release*, create the tag `v<version>` (e.g. `v2.1.1`) and click *Publish release* – the notes can be left empty, they are taken from the CHANGELOG.
 
-The GitHub Action `release.yml` builds the `.vsix`, attaches the `.vsix` and the Notepad++ files to the release and publishes via trusted publishing (no token) to Open VSX and the Visual Studio Marketplace. The same run publishes the language server to npm. All targets are switched on by repository variables (*Settings → Secrets and variables → Actions → Variables*): `PUBLISH_OPENVSX=true`, `PUBLISH_MARKETPLACE=true`, `PUBLISH_NPM=true` – only set them once the trusted publisher for `release.yml` is registered there. The version of `server/package.json` is kept in sync with `package.json` by `build/build.py`.
+The GitHub Action `release.yml` builds the `.vsix`, attaches the `.vsix` and the Notepad++ files to the release and publishes via trusted publishing (no token) to Open VSX and the Visual Studio Marketplace. The same run publishes the language server to npm. All targets are switched on by repository variables (*Settings → Secrets and variables → Actions → Variables*): `PUBLISH_OPENVSX=true`, `PUBLISH_MARKETPLACE=true`, `PUBLISH_NPM=true` – only set them once the trusted publisher for `release.yml` is registered there. The version of `server/package.json` and `server/package-lock.json` is kept in sync with `package.json` by `build/build.py`.

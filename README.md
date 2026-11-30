@@ -78,6 +78,8 @@ Detected automatically: all files whose name ends with `ns.conf` (`ns.conf`, `sa
 
 ## Neovim, Vim, Helix and other editors
 
+![Neovim with a NetScaler configuration: diagnostics, hover help, go to definition, rename and outline](docs/neovim-demo.gif)
+
 Two parts, usable independently:
 
 - **Syntax highlighting for Vim and Neovim**: this repository is a Vim plugin (`syntax/`, `ftdetect/`, `ftplugin/`). Same file detection as in VS Code, `#` as comment string.
@@ -221,6 +223,8 @@ Automatisch erkannt werden alle Dateien, deren Name auf `ns.conf` endet (`ns.con
 - **Notepad++:** `NetScaler.xml` (helles Theme) oder `NetScaler-dark.xml` (dunkles Theme) aus [`notepad++/`](notepad++/) bzw. den Releases laden → *Sprachen → Benutzerdefinierte Sprache → Eigene Sprache definieren … → Importieren …* → Notepad++ neu starten
 
 ## Neovim, Vim, Helix und andere Editoren
+
+![Neovim mit NetScaler-Konfiguration: Hinweise, Hilfe, Gehe zu Definition, Umbenennen und Gliederung](docs/neovim-demo.gif)
 
 Zwei Teile, unabhängig voneinander nutzbar:
 

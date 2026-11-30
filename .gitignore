@@ -7,3 +7,4 @@ server/l10n/
 server/LICENSE
 server/NOTICE
 *.tgz
+build/demo/frames/
