@@ -39,7 +39,10 @@ jobs:
           node test/server.test.js
 
       - name: Build package
-        run: npx --yes @vscode/vsce package -o netscaler-syntax-$VERSION.vsix
+        run: |
+          # Marketplace and Open VSX don't render GitHub alerts – turn "[!CAUTION]" into a warning sign
+          sed -i 's/^> \[!CAUTION\]$/> ⚠️/' README.md
+          npx --yes @vscode/vsce package -o netscaler-syntax-$VERSION.vsix
 
       - name: Attach files to release
         env:

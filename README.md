@@ -6,6 +6,9 @@ Syntax highlighting and language support for NetScaler / Citrix ADC configuratio
 
 ![VS Code with a NetScaler configuration: references, outline, go to definition and diagnostics](docs/demo.gif)
 
+> [!CAUTION]
+> **Do not install together with another NetScaler extension** that also registers the language `netscaler` (e.g. "ns.conf"). VS Code then uses the colors of only one of them – uninstall the other extension.
+
 ## Features
 
 - **Syntax highlighting** for commands, groups and objects (complete list from the official NITRO SDK), parameters, constants, IPv4/IPv6 – and **policy expressions inside strings** (`HTTP.REQ.HEADER(\"Host\").CONTAINS(…)`, `&&`, `||`, `ALT`)
@@ -66,8 +69,6 @@ Detected automatically: all files whose name ends with `ns.conf` (`ns.conf`, `sa
 ```json
 "files.associations": { "*.conf": "netscaler", "*.txt": "netscaler" }
 ```
-
-> **Note:** Do not use this extension together with another NetScaler extension that registers the language `netscaler` as well (e.g. "ns.conf"). VS Code then uses the grammar of only one of them.
 
 ## Installation
 
@@ -152,6 +153,9 @@ A command is missing, something is highlighted wrongly or there is a false posit
 
 Syntax-Highlighting und Sprachunterstützung für NetScaler-/Citrix-ADC-Konfigurationen (`ns.conf`, CLI-Batchdateien) – für **VS Code** (und VSCodium, Cursor, Windsurf …), **Neovim/Vim** und andere Editoren per **Language Server** sowie **Notepad++**. Ausführliche Beschreibung mit Beispielen im Blog: [r33net.de – NetScaler in VS Code: Syntax-Highlighting, Gliederung und Fehlerprüfung](https://www.r33net.de/netscaler-vs-code-syntax-highlighting/)
 
+> [!CAUTION]
+> **Nicht zusammen mit einer anderen NetScaler-Erweiterung installieren**, die ebenfalls die Sprache `netscaler` anmeldet (z. B. „ns.conf“). VS Code nimmt dann nur die Farben einer der beiden – die andere Erweiterung bitte deinstallieren.
+
 ## Funktionen
 
 - **Syntax-Highlighting** für Befehle, Bereiche und Objekte (vollständige Liste aus dem offiziellen NITRO SDK), Parameter, Konstanten, IPv4/IPv6 – und **Expressions in Strings** (`HTTP.REQ.HEADER(\"Host\").CONTAINS(…)`, `&&`, `||`, `ALT`)
@@ -212,8 +216,6 @@ Automatisch erkannt werden alle Dateien, deren Name auf `ns.conf` endet (`ns.con
 ```json
 "files.associations": { "*.conf": "netscaler", "*.txt": "netscaler" }
 ```
-
-> **Hinweis:** Bitte nicht gleichzeitig mit einer anderen NetScaler-Erweiterung nutzen, die ebenfalls die Sprache `netscaler` anmeldet (z. B. „ns.conf“). VS Code nimmt dann nur die Farbregeln einer der beiden.
 
 ## Installation
 
