@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Sponsor button: `.github/FUNDING.yml` (Buy Me a Coffee) and `sponsor` in `package.json`, which VS Code shows as “Sponsor” on the extension page
+
 ## 2.2.1 – 2026-12-14
 - New icon in the r33net style (also in the README)
 - Slack workflow: `pull_request` instead of `pull_request_target`, which GitHub blocks in public repositories

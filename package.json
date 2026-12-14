@@ -114,6 +114,9 @@
   "bugs": {
     "url": "https://github.com/r33net/netscaler-syntax/issues"
   },
+  "sponsor": {
+    "url": "https://r33net.de/unterstuetzen/"
+  },
   "scripts": {
     "build": "python3 build/build.py",
     "test": "node test/analyze.test.js",
