@@ -1,6 +1,6 @@
 {
   "name": "netscaler-language-server",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Language server for NetScaler / Citrix ADC configurations (ns.conf): outline, go to definition, references, rename, hover help and diagnostics for Neovim, Vim, Helix, Emacs, Sublime Text and other LSP clients.",
   "license": "MIT",
   "author": "Rene (https://www.r33net.de)",
