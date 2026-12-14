@@ -1,3 +1,5 @@
+<img src="docs/logo.png" width="96" height="96" alt="NetScaler Syntax Logo">
+
 # NetScaler Syntax (ns.conf)
 
 Syntax highlighting and language support for NetScaler / Citrix ADC configurations (`ns.conf`, CLI batch files) – for **VS Code** (and VSCodium, Cursor, Windsurf …), **Neovim/Vim** and other editors via a **language server**, and **Notepad++**.
